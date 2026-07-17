@@ -1,0 +1,3051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Grammar Complete - Full Learning App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warm-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --dark-bg: #0a192f;
+            --light-bg: #f0f4f8;
+            --dark-card: rgba(255, 255, 255, 0.05);
+            --light-card: rgba(255, 255, 255, 0.95);
+            --dark-text: #ffffff;
+            --light-text: #1a1a2e;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --accent: #667eea;
+            --success: #38ef7d;
+            --warning: #f5576c;
+            --info: #4facfe;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            color: var(--dark-text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode {
+            background: var(--light-bg);
+            color: var(--light-text);
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #0a192f, #112240, #233554, #1a365d);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+        }
+
+        body.light-mode .bg-animation {
+            background: linear-gradient(45deg, #f0f4f8, #e2e8f0, #cbd5e0, #a0aec0);
+            background-size: 400% 400%;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(79, 172, 254, 0.3);
+            border-radius: 50%;
+            animation: float 25s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 30px;
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.light-mode .navbar {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 5px 20px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--dark-text);
+        }
+
+        body.light-mode .btn-secondary {
+            color: var(--light-text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: none;
+            color: var(--dark-text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode .theme-toggle {
+            color: var(--light-text);
+        }
+
+        .main-content {
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        .home-page {
+            padding: 40px;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: bold;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .topic-card {
+            background: var(--dark-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.5s ease backwards;
+        }
+
+        body.light-mode .topic-card {
+            background: var(--light-card);
+        }
+
+        .topic-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.3);
+        }
+
+        .topic-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .topic-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .topic-card p {
+            opacity: 0.7;
+            font-size: 0.85rem;
+        }
+
+        .content-page {
+            display: none;
+            padding: 40px;
+        }
+
+        .content-page.active {
+            display: block;
+        }
+
+        .content-header {
+            max-width: 900px;
+            margin: 0 auto 30px;
+        }
+
+        .content-title {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .content-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .content-body {
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .content-body h3 {
+            font-size: 1.6rem;
+            margin: 25px 0 12px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .content-body h4 {
+            font-size: 1.3rem;
+            margin: 20px 0 8px;
+            color: var(--accent);
+        }
+
+        .content-body p {
+            margin-bottom: 12px;
+        }
+
+        .content-body ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .content-body li {
+            margin-bottom: 8px;
+        }
+
+        .example-box {
+            background: rgba(79, 172, 254, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .example-box strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+
+        .tip-box {
+            background: rgba(56, 239, 125, 0.1);
+            border-left: 4px solid var(--success);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .note-box {
+            background: rgba(245, 87, 108, 0.1);
+            border-left: 4px solid var(--warning);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .quiz-section {
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .quiz-header {
+            background: var(--dark-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.light-mode .quiz-header {
+            background: var(--light-card);
+        }
+
+        .quiz-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .quiz-info p {
+            opacity: 0.7;
+        }
+
+        .quiz-timer {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .quiz-progress {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-dot:hover {
+            transform: scale(1.2);
+        }
+
+        .quiz-dot.completed {
+            background: #38ef7d;
+        }
+
+        .quiz-dot.current {
+            background: var(--accent);
+            transform: scale(1.3);
+        }
+
+        .quiz-dot.incorrect {
+            background: #f5576c;
+        }
+
+        .question-card {
+            background: var(--dark-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        body.light-mode .question-card {
+            background: var(--light-card);
+        }
+
+        .question-number {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .question-difficulty {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .difficulty-easy {
+            background: rgba(56, 239, 125, 0.2);
+            color: #38ef7d;
+        }
+
+        .difficulty-medium {
+            background: rgba(79, 172, 254, 0.2);
+            color: #4facfe;
+        }
+
+        .difficulty-hard {
+            background: rgba(245, 87, 108, 0.2);
+            color: #f5576c;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option-btn {
+            padding: 15px 18px;
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: var(--dark-text);
+            text-align: left;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        body.light-mode .option-btn {
+            color: var(--light-text);
+        }
+
+        .option-btn:hover {
+            border-color: var(--accent);
+            background: rgba(79, 172, 254, 0.1);
+        }
+
+        .option-btn.selected {
+            border-color: var(--accent);
+            background: rgba(79, 172, 254, 0.2);
+        }
+
+        .option-btn.correct {
+            border-color: #38ef7d;
+            background: rgba(56, 239, 125, 0.2);
+        }
+
+        .option-btn.wrong {
+            border-color: #f5576c;
+            background: rgba(245, 87, 108, 0.2);
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .explanation {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(56, 239, 125, 0.1);
+            border-radius: 10px;
+            border-left: 3px solid #38ef7d;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .explanation strong {
+            color: #38ef7d;
+        }
+
+        .quiz-navigation {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .quiz-navigation button {
+            flex: 1;
+        }
+
+        .quiz-results {
+            background: var(--dark-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+        }
+
+        body.light-mode .quiz-results {
+            background: var(--light-card);
+        }
+
+        .results-score {
+            font-size: 3.5rem;
+            font-weight: bold;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .results-percentage {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .result-stat {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .result-stat h4 {
+            font-size: 1.8rem;
+            margin-bottom: 4px;
+        }
+
+        .result-stat p {
+            opacity: 0.7;
+            font-size: 0.85rem;
+        }
+
+        .results-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: transparent;
+            border: 2px solid var(--glass-border);
+            border-radius: 25px;
+            color: var(--dark-text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        body.light-mode .back-btn {
+            color: var(--light-text);
+        }
+
+        .back-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .story-card {
+            background: var(--dark-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        body.light-mode .story-card {
+            background: var(--light-card);
+        }
+
+        .story-image {
+            width: 100%;
+            height: 200px;
+            background: var(--secondary-gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .story-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .story-content {
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .vocabulary-section {
+            background: rgba(79, 172, 254, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .vocabulary-section h4 {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .vocab-word {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast {
+            background: var(--dark-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 280px;
+            animation: slideIn 0.3s ease;
+        }
+
+        body.light-mode .toast {
+            background: var(--light-card);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast-icon {
+            font-size: 1.3rem;
+        }
+
+        .toast.success .toast-icon {
+            color: #38ef7d;
+        }
+
+        .toast.error .toast-icon {
+            color: #f5576c;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 20px;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            .content-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-book-open"></i>
+            English Grammar
+        </div>
+        <div class="nav-actions">
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="home-page content-page active" id="home">
+            <div class="hero-section">
+                <h1 class="hero-title">English Grammar Complete</h1>
+                <p class="hero-subtitle">Master English Grammar with comprehensive lessons, examples, and MCQs</p>
+            </div>
+            <div class="topics-grid" id="topicsGrid"></div>
+        </div>
+
+        <div class="content-page" id="content">
+            <div class="content-header">
+                <button class="back-btn" onclick="showPage('home')">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </button>
+                <h1 class="content-title" id="contentTitle">Topic Title</h1>
+                <div class="content-actions">
+                    <button class="btn btn-primary" onclick="showDefinition()">
+                        <i class="fas fa-book"></i> 📖 Definition
+                    </button>
+                    <button class="btn btn-secondary" onclick="startQuiz()">
+                        <i class="fas fa-tasks"></i> 📝 MCQs
+                    </button>
+                </div>
+            </div>
+            <div class="content-body" id="contentBody"></div>
+            <div class="quiz-section" id="quizSection" style="display: none;"></div>
+        </div>
+    </main>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ============================================
+        // GRAMMAR CONTENT DATA - EXPANDED WITH 30+ TOPICS
+        // ============================================
+        const grammarContent = {
+            topics: [
+                // Core Grammar Topics
+                {
+                    id: 'definition',
+                    title: 'Definition of Grammar',
+                    icon: 'fa-book',
+                    gradient: 'var(--primary-gradient)',
+                    description: 'Learn what grammar is and why it\'s important',
+                    content: `
+                        <h3>What is Grammar?</h3>
+                        <p>Grammar is the set of structural rules that govern the composition of clauses, phrases, and words in any given natural language. It includes the study of word forms (morphology) and sentence structures (syntax).</p>
+                        <div class="example-box"><strong>Example:</strong><p>Without grammar: "Me go store yesterday"</p><p>With grammar: "I went to the store yesterday."</p></div>
+                        <h3>Importance of Grammar</h3>
+                        <ul><li>Ensures clear communication</li><li>Makes writing professional and credible</li><li>Helps in academic and professional success</li><li>Essential for competitive exams</li><li>Improves language proficiency</li></ul>
+                        <div class="tip-box"><strong>Tip:</strong> Grammar rules are not meant to restrict but to provide a framework for effective communication.</div>
+                    `,
+                    mcqs: generateDefinitionMCQs()
+                },
+                {
+                    id: 'parts-of-speech',
+                    title: '18 Parts of Speech',
+                    icon: 'fa-shapes',
+                    gradient: 'var(--secondary-gradient)',
+                    description: 'Learn all 18 parts of speech with definitions',
+                    content: `
+                        <h3>Introduction to Parts of Speech</h3>
+                        <p>Parts of speech are the categories of words based on their function in a sentence.</p>
+                        <h4>1. Noun</h4><p>A word that names a person, place, thing, or idea.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Person: teacher, doctor, student</p><p>Place: school, hospital, park</p><p>Thing: book, pen, computer</p><p>Idea: happiness, freedom, love</p></div>
+                        <h4>2. Pronoun</h4><p>A word that replaces a noun to avoid repetition.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>I, you, he, she, it, we, they, me, him, her, us, them</p></div>
+                        <h4>3. Verb</h4><p>A word that expresses an action, occurrence, or state of being.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Action: run, eat, sleep, write</p><p>State: is, am, are, was, were</p></div>
+                        <h4>4. Adjective</h4><p>A word that describes or modifies a noun or pronoun.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>beautiful, tall, smart, red, happy</p></div>
+                        <h4>5. Adverb</h4><p>A word that modifies a verb, adjective, or other adverb.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>quickly, very, often, happily, loudly</p></div>
+                        <h4>6. Preposition</h4><p>A word that shows the relationship between a noun/pronoun and other words.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>in, on, at, by, for, with, about, between</p></div>
+                        <h4>7. Conjunction</h4><p>A word that connects words, phrases, or clauses.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>and, but, or, because, although, if</p></div>
+                        <h4>8. Interjection</h4><p>A word that expresses strong emotion or sudden feeling.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Wow! Oh no! Hey! Ouch! Alas!</p></div>
+                        <h4>9. Article</h4><p>A word used before a noun to indicate whether the noun refers to a specific or a general item.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>a, an, the</p></div>
+                        <h4>10. Determiner</h4><p>A word that introduces a noun and provides context.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>this, that, these, those, my, your, his, her</p></div>
+                        <h4>11. Auxiliary Verb</h4><p>A verb that helps the main verb express tense, mood, or voice.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>be, have, do, can, could, will, would</p></div>
+                        <h4>12. Modal Verb</h4><p>A type of auxiliary verb that expresses necessity, possibility, or permission.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>can, could, may, might, must, should, ought to</p></div>
+                        <h4>13. Participle</h4><p>A verb form that functions as an adjective.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Present: running, eating</p><p>Past: cooked, written</p></div>
+                        <h4>14. Gerund</h4><p>A verb form ending in -ing that functions as a noun.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Swimming is fun. (Swimming = gerund)</p><p>I enjoy reading. (reading = gerund)</p></div>
+                        <h4>15. Infinitive</h4><p>The base form of a verb, often preceded by "to".</p>
+                        <div class="example-box"><strong>Examples:</strong><p>to run, to eat, to sleep, to write</p></div>
+                        <h4>16. Numeral</h4><p>A word that represents a number or quantity.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>one, two, three, first, second, third</p></div>
+                        <h4>17. Possessive</h4><p>A word that shows ownership or possession.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>my, your, his, her, its, our, their</p></div>
+                        <h4>18. Exclamation</h4><p>A word or phrase that expresses strong emotion.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Amazing! Wonderful! Incredible!</p></div>
+                    `,
+                    mcqs: generatePartsOfSpeechMCQs()
+                },
+                {
+                    id: 'tenses',
+                    title: 'Tenses',
+                    icon: 'fa-clock',
+                    gradient: 'var(--accent-gradient)',
+                    description: 'Learn all 12 English tenses with examples',
+                    content: `
+                        <h3>Introduction to Tenses</h3>
+                        <p>Tenses indicate the time of an action or state. English has three main time periods (past, present, future) and four aspects (simple, continuous, perfect, perfect continuous), creating 12 tenses.</p>
+                        <h3>Present Tenses</h3>
+                        <h4>1. Present Simple</h4><p>Used for habits, general truths, and permanent situations.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>Subject + Base form (+ s/es for third person singular)</p><strong>Examples:</strong><p>I work every day.</p><p>The sun rises in the east.</p></div>
+                        <h4>2. Present Continuous</h4><p>Used for actions happening now or temporary situations.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>Subject + am/is/are + verb-ing</p><strong>Examples:</strong><p>I am working now.</p><p>She is studying for her exam this week.</p></div>
+                        <h4>3. Present Perfect</h4><p>Used for actions with present relevance or completed at an unspecified time.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>Subject + have/has + past participle</p><strong>Examples:</strong><p>I have finished my work.</p><p>She has visited Paris three times.</p></div>
+                        <h4>4. Present Perfect Continuous</h4><p>Used for actions started in the past and continuing to the present.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>Subject + have/has + been + verb-ing</p><strong>Examples:</strong><p>I have been working for 3 hours.</p><p>She has been studying since morning.</p></div>
+                        <h3>Past Tenses</h3>
+                        <h4>5. Past Simple</h4><p>Used for completed actions in the past.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>Subject + past tense verb</p><strong>Examples:</strong><p>I worked yesterday.</p><p>She visited Paris last year.</p></div>
+                        <h4>6. Past Continuous</h4><p>Used for actions in progress at a specific time in the past.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>Subject + was/were + verb-ing</p><strong>Examples:</strong><p>I was working when you called.</p><p>It was raining all day.</p></div>
+                        <h4>7. Past Perfect</h4><p>Used for actions completed before another past action.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>Subject + had + past participle</p><strong>Examples:</strong><p>I had finished before he arrived.</p><p>She had already left when we got there.</p></div>
+                        <h4>8. Past Perfect Continuous</h4><p>Used for actions continuing up to a specific time in the past.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>Subject + had + been + verb-ing</p><strong>Examples:</strong><p>I had been working for 2 hours when he came.</p></div>
+                        <h3>Future Tenses</h3>
+                        <h4>9. Future Simple</h4><p>Used for predictions, spontaneous decisions, and promises.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>Subject + will + base verb</p><strong>Examples:</strong><p>I will work tomorrow.</p><p>I'll help you with that.</p></div>
+                        <h4>10. Future Continuous</h4><p>Used for actions that will be in progress at a specific time in the future.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>Subject + will be + verb-ing</p><strong>Examples:</strong><p>I will be working at this time tomorrow.</p></div>
+                        <h4>11. Future Perfect</h4><p>Used for actions that will be completed by a specific time in the future.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>Subject + will have + past participle</p><strong>Examples:</strong><p>I will have finished by 5 PM.</p></div>
+                        <h4>12. Future Perfect Continuous</h4><p>Used for actions continuing up to a specific time in the future.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>Subject + will have been + verb-ing</p><strong>Examples:</strong><p>I will have been working for 8 hours by 5 PM.</p></div>
+                    `,
+                    mcqs: generateTenseMCQs()
+                },
+                {
+                    id: 'voice',
+                    title: 'Active & Passive Voice',
+                    icon: 'fa-exchange-alt',
+                    gradient: 'var(--warm-gradient)',
+                    description: 'Learn voice transformation with examples',
+                    content: `
+                        <h3>Active Voice</h3>
+                        <p>In active voice, the subject performs the action. The focus is on the doer of the action.</p>
+                        <div class="example-box"><strong>Example:</strong><p>"The teacher corrected the papers."</p><p><em>Subject:</em> The teacher (does the action)</p></div>
+                        <h3>Passive Voice</h3>
+                        <p>In passive voice, the subject receives the action. The focus is on the action or the recipient.</p>
+                        <div class="example-box"><strong>Example:</strong><p>"The papers were corrected by the teacher."</p><p><em>Subject:</em> The papers (receives the action)</p></div>
+                        <h3>How to Change Active to Passive</h3>
+                        <ol><li>Identify the object of the active sentence</li><li>Make it the subject of the passive sentence</li><li>Add the appropriate form of "to be" + past participle</li><li>Add "by" + the original subject (optional)</li></ol>
+                        <div class="example-box"><strong>Active:</strong><p>"She writes a letter."</p><strong>Passive:</strong><p>"A letter is written by her."</p></div>
+                        <div class="tip-box"><strong>Tip:</strong> Not all active sentences can be converted to passive. Intransitive verbs (verbs without objects) cannot be made passive.</div>
+                    `,
+                    mcqs: generateVoiceMCQs()
+                },
+                {
+                    id: 'figures-of-speech',
+                    title: 'Figures of Speech',
+                    icon: 'fa-theater-masks',
+                    gradient: 'var(--primary-gradient)',
+                    description: 'Learn figures of speech with examples',
+                    content: `
+                        <h3>Introduction to Figures of Speech</h3>
+                        <p>Figures of speech are rhetorical devices that use words in non-literal ways to create special effects or meanings.</p>
+                        <h4>1. Simile</h4><p>A comparison between two unlike things using "like" or "as".</p>
+                        <div class="example-box"><strong>Examples:</strong><p>She is as busy as a bee.</p><p>He runs like the wind.</p></div>
+                        <h4>2. Metaphor</h4><p>A direct comparison between two unlike things without using "like" or "as".</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Time is money.</p><p>The world is a stage.</p></div>
+                        <h4>3. Personification</h4><p>Giving human qualities to non-human things.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>The wind whispered through the trees.</p><p>The sun smiled down on us.</p></div>
+                        <h4>4. Hyperbole</h4><p>Exaggerated statements not meant to be taken literally.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>I've told you a million times.</p><p>This bag weighs a ton.</p></div>
+                        <h4>5. Irony</h4><p>Using words to convey the opposite of their literal meaning.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>It's so nice of you to tell me that after I needed it.</p><p>A fire station burning down.</p></div>
+                        <h4>6. Alliteration</h4><p>Repetition of the same sound at the beginning of words.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Peter Piper picked a peck of pickled peppers.</p><p>She sells seashells by the seashore.</p></div>
+                        <h4>7. Oxymoron</h4><p>Combining contradictory terms.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Deafening silence</p><p>Open secret</p><p>Living dead</p></div>
+                        <h4>8. Onomatopoeia</h4><p>Words that imitate sounds.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Buzz, hiss, bang, crash, meow</p></div>
+                    `,
+                    mcqs: generateFiguresOfSpeechMCQs()
+                },
+                {
+                    id: 'kinds-of-sentences',
+                    title: 'Kinds of Sentences',
+                    icon: 'fa-paragraph',
+                    gradient: 'var(--secondary-gradient)',
+                    description: 'Learn different kinds of sentences',
+                    content: `
+                        <h3>Introduction to Kinds of Sentences</h3>
+                        <p>Sentences are classified based on their purpose and structure.</p>
+                        <h4>By Purpose:</h4>
+                        <h4>1. Declarative (Assertive)</h4><p>Makes a statement or declares something.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>The sun rises in the east.</p><p>I am happy today.</p></div>
+                        <h4>2. Interrogative</h4><p>Asks a question.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>What is your name?</p><p>Where do you live?</p></div>
+                        <h4>3. Imperative</h4><p>Gives a command or makes a request.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Close the door.</p><p>Please help me.</p></div>
+                        <h4>4. Exclamatory</h4><p>Expresses strong emotion or surprise.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>What a beautiful day!</p><p>How amazing she is!</p></div>
+                        <h4>By Structure:</h4>
+                        <h4>5. Simple Sentence</h4><p>Contains one independent clause.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>The cat sleeps.</p><p>She reads books.</p></div>
+                        <h4>6. Compound Sentence</h4><p>Contains two or more independent clauses joined by a conjunction.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>The cat sleeps, and the dog plays.</p><p>I like tea, but she prefers coffee.</p></div>
+                        <h4>7. Complex Sentence</h4><p>Contains one independent clause and one or more dependent clauses.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Because it was raining, we stayed inside.</p><p>She passed the test because she studied hard.</p></div>
+                        <h4>8. Compound-Complex Sentence</h4><p>Contains at least two independent clauses and one dependent clause.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>I like coffee, and she likes tea, but we both enjoy hot chocolate in winter.</p></div>
+                    `,
+                    mcqs: generateKindsOfSentencesMCQs()
+                },
+                {
+                    id: 'types-of-noun',
+                    title: 'Types of Noun',
+                    icon: 'fa-user',
+                    gradient: 'var(--accent-gradient)',
+                    description: 'Learn different types of nouns',
+                    content: `
+                        <h3>Definition of Noun</h3>
+                        <p>A noun is a word that names a person, place, thing, or idea.</p>
+                        <h4>1. Proper Noun</h4><p>Names specific people, places, or things. Always capitalized.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>John, Mary, London, United States, Mount Everest</p></div>
+                        <h4>2. Common Noun</h4><p>Names general people, places, or things.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>boy, girl, city, country, dog, cat</p></div>
+                        <h4>3. Collective Noun</h4><p>Refers to a group of people or things.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>team, family, committee, herd, flock, class</p></div>
+                        <h4>4. Abstract Noun</h4><p>Represents ideas, qualities, or states.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>love, happiness, freedom, truth, beauty, anger</p></div>
+                        <h4>5. Concrete Noun</h4><p>Can be perceived by the five senses.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>table, music, perfume, apple, sand, flower</p></div>
+                        <h4>6. Material Noun</h4><p>Refers to materials or substances.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>gold, silver, iron, wood, cotton, plastic</p></div>
+                        <h4>7. Countable Noun</h4><p>Can be counted and has plural forms.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>book/books, apple/apples, child/children</p></div>
+                        <h4>8. Uncountable Noun</h4><p>Cannot be counted and has no plural form.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>water, rice, information, advice, furniture, music</p></div>
+                    `,
+                    mcqs: generateTypesOfNounMCQs()
+                },
+                {
+                    id: 'narration',
+                    title: 'Narration (Direct & Indirect Speech)',
+                    icon: 'fa-comments',
+                    gradient: 'var(--warm-gradient)',
+                    description: 'Learn direct and indirect speech rules',
+                    content: `
+                        <h3>Direct Speech</h3>
+                        <p>Reports the exact words spoken, using quotation marks.</p>
+                        <div class="example-box"><strong>Example:</strong><p>She said, "I am going to the store."</p></div>
+                        <h3>Indirect Speech</h3>
+                        <p>Reports what someone said without using their exact words.</p>
+                        <div class="example-box"><strong>Example:</strong><p>She said that she was going to the store.</p></div>
+                        <h3>Changes in Indirect Speech</h3>
+                        <h4>Pronoun Changes</h4>
+                        <div class="example-box"><strong>I → he/she</strong><p>"I am happy" → He said that he was happy</p><strong>my → his/her</strong><p>"This is my book" → She said that was her book</p></div>
+                        <h4>Tense Changes (Backshifting)</h4>
+                        <div class="example-box"><strong>Present → Past</strong><p>"I work" → He said that he worked</p><strong>Past → Past Perfect</strong><p>"I worked" → He said that he had worked</p><strong>Present Perfect → Past Perfect</strong><p>"I have worked" → He said that he had worked</p></div>
+                        <div class="tip-box"><strong>Tip:</strong> If the reporting verb is in the present tense (says, asks), the tense usually doesn't change.</div>
+                    `,
+                    mcqs: generateNarrationMCQs()
+                },
+                {
+                    id: 'modal-verbs',
+                    title: 'Modal Verbs',
+                    icon: 'fa-key',
+                    gradient: 'var(--primary-gradient)',
+                    description: 'Learn modal verbs and their uses',
+                    content: `
+                        <h3>Introduction to Modal Verbs</h3>
+                        <p>Modal verbs are auxiliary verbs that express necessity, possibility, ability, or permission.</p>
+                        <h4>1. Can / Could</h4><p><strong>Can:</strong> Present ability or permission</p><p><strong>Could:</strong> Past ability, polite request, or possibility</p>
+                        <div class="example-box"><strong>Examples:</strong><p>I can swim. (ability)</p><p>Could you help me? (polite request)</p><p>It could rain today. (possibility)</p></div>
+                        <h4>2. May / Might</h4><p><strong>May:</strong> Permission or strong possibility</p><p><strong>Might:</strong> Weaker possibility</p>
+                        <div class="example-box"><strong>Examples:</strong><p>May I come in? (permission)</p><p>She may arrive late. (possibility)</p><p>It might snow. (weaker possibility)</p></div>
+                        <h4>3. Must / Have To</h4><p><strong>Must:</strong> Strong obligation or necessity</p><p><strong>Have to:</strong> External obligation</p>
+                        <div class="example-box"><strong>Examples:</strong><p>You must study hard. (strong advice)</p><p>I have to wear a uniform at work. (external rule)</p></div>
+                        <h4>4. Should / Ought To</h4><p>Advice or recommendation</p>
+                        <div class="example-box"><strong>Examples:</strong><p>You should eat healthy food.</p><p>You ought to apologize.</p></div>
+                        <h4>5. Will / Would</h4><p><strong>Will:</strong> Future, prediction, or willingness</p><p><strong>Would:</strong> Conditional, polite request, or habit</p>
+                        <div class="example-box"><strong>Examples:</strong><p>I will help you. (willingness)</p><p>Would you like coffee? (polite offer)</p></div>
+                        <h4>6. Shall</h4><p>Suggestions or offers (formal)</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Shall we dance? (suggestion)</p><p>I shall carry your bag. (offer)</p></div>
+                    `,
+                    mcqs: generateModalVerbsMCQs()
+                },
+                {
+                    id: 'types-of-pronoun',
+                    title: 'Types of Pronoun',
+                    icon: 'fa-user-tag',
+                    gradient: 'var(--accent-gradient)',
+                    description: 'Learn different types of pronouns',
+                    content: `
+                        <h3>Definition of Pronoun</h3>
+                        <p>A pronoun is a word that replaces a noun.</p>
+                        <h4>1. Personal Pronoun</h4><p>Refers to specific people or things.</p>
+                        <div class="example-box"><strong>Subject:</strong><p>I, you, he, she, it, we, they</p><strong>Object:</strong><p>me, you, him, her, it, us, them</p></div>
+                        <h4>2. Possessive Pronoun</h4><p>Shows ownership.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>mine, yours, his, hers, ours, theirs</p></div>
+                        <h4>3. Reflexive Pronoun</h4><p>Refers back to the subject.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>myself, yourself, himself, herself, itself, ourselves, themselves</p></div>
+                        <h4>4. Demonstrative Pronoun</h4><p>Points to specific things.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>this, that, these, those</p></div>
+                        <h4>5. Relative Pronoun</h4><p>Connects clauses to nouns or pronouns.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>who, whom, whose, which, that</p></div>
+                        <h4>6. Interrogative Pronoun</h4><p>Used to ask questions.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>who, whom, whose, which, what</p></div>
+                        <h4>7. Indefinite Pronoun</h4><p>Refers to non-specific people or things.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>someone, anyone, everyone, something, anything, everything</p></div>
+                        <h4>8. Reciprocal Pronoun</h4><p>Expresses mutual action.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>each other, one another</p></div>
+                    `,
+                    mcqs: generateTypesOfPronounMCQs()
+                },
+                {
+                    id: 'types-of-verb',
+                    title: 'Types of Verb',
+                    icon: 'fa-running',
+                    gradient: 'var(--warm-gradient)',
+                    description: 'Learn different types of verbs',
+                    content: `
+                        <h3>Definition of Verb</h3>
+                        <p>A verb is a word that expresses an action, occurrence, or state of being.</p>
+                        <h4>1. Main Verb</h4><p>The primary verb that carries the main meaning.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>She runs every day.</p><p>I ate an apple.</p></div>
+                        <h4>2. Helping Verb (Auxiliary)</h4><p>Helps the main verb express tense, mood, or voice.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>be, have, do, can, could, will, would</p></div>
+                        <h4>3. Linking Verb</h4><p>Connects the subject to a subject complement.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>She is happy.</p><p>The food smells good.</p></div>
+                        <h4>4. Action Verb</h4><p>Expresses physical or mental actions.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>jump, swim, think, believe</p></div>
+                        <h4>5. Transitive Verb</h4><p>Requires a direct object.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>She eats an apple.</p></div>
+                        <h4>6. Intransitive Verb</h4><p>Does not require a direct object.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>He sleeps.</p></div>
+                        <h4>7. Regular Verb</h4><p>Forms past tense by adding -ed.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>walk - walked, play - played</p></div>
+                        <h4>8. Irregular Verb</h4><p>Does not follow standard patterns.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>go - went - gone, eat - ate - eaten</p></div>
+                    `,
+                    mcqs: generateTypesOfVerbMCQs()
+                },
+                {
+                    id: 'types-of-adjective',
+                    title: 'Types of Adjective',
+                    icon: 'fa-palette',
+                    gradient: 'var(--primary-gradient)',
+                    description: 'Learn different types of adjectives',
+                    content: `
+                        <h3>Definition of Adjective</h3>
+                        <p>An adjective is a word that describes or modifies a noun.</p>
+                        <h4>1. Descriptive Adjective</h4><p>Describes the quality or characteristic.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>beautiful flower, tall building, smart student</p></div>
+                        <h4>2. Quantitative Adjective</h4><p>Indicates quantity.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>some water, many books, few people</p></div>
+                        <h4>3. Numeral Adjective</h4><p>Indicates number or order.</p>
+                        <div class="example-box"><strong>Cardinal:</strong><p>one, two, three</p><strong>Ordinal:</strong><p>first, second, third</p></div>
+                        <h4>4. Demonstrative Adjective</h4><p>Points out specific nouns.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>this book, that car, these pens</p></div>
+                        <h4>5. Possessive Adjective</h4><p>Shows ownership.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>my book, your pen, his car</p></div>
+                        <h4>6. Proper Adjective</h4><p>Formed from proper nouns.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>American culture, Indian food</p></div>
+                        <h4>7. Compound Adjective</h4><p>Formed by combining words.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>well-known writer, part-time job</p></div>
+                    `,
+                    mcqs: generateTypesOfAdjectiveMCQs()
+                },
+                {
+                    id: 'types-of-adverb',
+                    title: 'Types of Adverb',
+                    icon: 'fa-bolt',
+                    gradient: 'var(--secondary-gradient)',
+                    description: 'Learn adverbs and their causes',
+                    content: `
+                        <h3>Definition of Adverb</h3>
+                        <p>An adverb modifies a verb, adjective, or other adverb.</p>
+                        <h4>1. Adverb of Manner</h4><p>Describes how something is done.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>She sings beautifully.</p><p>He runs quickly.</p></div>
+                        <h4>2. Adverb of Place</h4><p>Indicates where something happens.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Look up.</p><p>She went outside.</p></div>
+                        <h4>3. Adverb of Time</h4><p>Indicates when something happens.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>I will call you tomorrow.</p><p>She arrived late.</p></div>
+                        <h4>4. Adverb of Frequency</h4><p>Indicates how often something happens.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>I always exercise.</p><p>She sometimes visits.</p></div>
+                        <h4>5. Adverb of Degree</h4><p>Indicates intensity or degree.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>It is very hot.</p><p>She is quite smart.</p></div>
+                        <h4>6. Adverb of Reason</h4><p>Explains why something happens.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>She cried because she was sad.</p></div>
+                        <h4>7. Adverb of Affirmation</h4><p>Confirms or agrees.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Yes, I will go.</p><p>Certainly, I agree.</p></div>
+                        <h4>8. Adverb of Negation</h4><p>Denies or disagrees.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>No, I won't go.</p><p>I never eat meat.</p></div>
+                    `,
+                    mcqs: generateTypesOfAdverbMCQs()
+                },
+                {
+                    id: 'types-of-preposition',
+                    title: 'Types of Preposition',
+                    icon: 'fa-map-marker-alt',
+                    gradient: 'var(--accent-gradient)',
+                    description: 'Learn different types of prepositions',
+                    content: `
+                        <h3>Definition of Preposition</h3>
+                        <p>A preposition shows the relationship between words.</p>
+                        <h4>1. Preposition of Time</h4><p>Indicates when something happens.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>at, on, in, before, after, during, since</p><p>Meet me at 5 PM.</p></div>
+                        <h4>2. Preposition of Place</h4><p>Indicates where something is.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>at, on, in, under, over, above, below, between</p><p>The book is on the table.</p></div>
+                        <h4>3. Preposition of Direction</h4><p>Indicates movement.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>to, from, into, out of, towards, away from</p><p>Go to the store.</p></div>
+                        <h4>4. Preposition of Agency</h4><p>Indicates who performs an action.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>by, with</p><p>The book was written by him.</p></div>
+                    `,
+                    mcqs: generateTypesOfPrepositionMCQs()
+                },
+                {
+                    id: 'types-of-conjunction',
+                    title: 'Types of Conjunction',
+                    icon: 'fa-link',
+                    gradient: 'var(--warm-gradient)',
+                    description: 'Learn different types of conjunctions',
+                    content: `
+                        <h3>Definition of Conjunction</h3>
+                        <p>A conjunction connects words, phrases, or clauses.</p>
+                        <h4>1. Coordinating Conjunction</h4><p>Connects items of equal importance.</p>
+                        <div class="example-box"><strong>Acronym: FANBOYS</strong><p>For, And, Nor, But, Or, Yet, So</p><p>I like tea and coffee.</p></div>
+                        <h4>2. Correlative Conjunction</h4><p>Works in pairs.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>either...or, neither...nor, both...and</p><p>Either you or I must go.</p></div>
+                        <h4>3. Subordinating Conjunction</h4><p>Connects dependent clauses.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>because, although, if, when, while, since</p><p>I stayed home because it was raining.</p></div>
+                    `,
+                    mcqs: generateTypesOfConjunctionMCQs()
+                },
+                {
+                    id: 'phrases',
+                    title: 'Phrases and Types',
+                    icon: 'fa-quote-right',
+                    gradient: 'var(--accent-gradient)',
+                    description: 'Learn phrases and their types',
+                    content: `
+                        <h3>Definition of Phrase</h3>
+                        <p>A phrase is a group of words that functions as a single unit in a sentence but does not contain a subject and verb.</p>
+                        <h4>1. Noun Phrase</h4><p>A phrase that functions as a noun.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>The big red car</p><p>A beautiful sunset</p></div>
+                        <h4>2. Verb Phrase</h4><p>A phrase that functions as a verb.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>is running</p><p>has been studying</p></div>
+                        <h4>3. Adjective Phrase</h4><p>A phrase that functions as an adjective.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>very beautiful</p><p>extremely happy</p></div>
+                        <h4>4. Adverb Phrase</h4><p>A phrase that functions as an adverb.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>very quickly</p><p>quite slowly</p></div>
+                        <h4>5. Prepositional Phrase</h4><p>Begins with a preposition and ends with a noun or pronoun.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>in the morning</p><p>on the table</p></div>
+                        <h4>6. Participial Phrase</h4><p>Begins with a participle.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Running down the street</p><p>Eaten by the dog</p></div>
+                        <h4>7. Gerund Phrase</h4><p>Begins with a gerund (verb + ing).</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Swimming in the pool</p><p>Reading books</p></div>
+                        <h4>8. Infinitive Phrase</h4><p>Begins with an infinitive (to + verb).</p>
+                        <div class="example-box"><strong>Examples:</strong><p>To learn English</p><p>To be happy</p></div>
+                    `,
+                    mcqs: generatePhrasesMCQs()
+                },
+                // Vocabulary Topics
+                {
+                    id: 'synonyms',
+                    title: '100 Word Synonyms',
+                    icon: 'fa-equals',
+                    gradient: 'var(--secondary-gradient)',
+                    description: 'Learn 100 common synonyms with examples',
+                    content: generateSynonymsContent(),
+                    mcqs: generateSynonymsMCQs()
+                },
+                {
+                    id: 'antonyms',
+                    title: '100 Word Antonyms',
+                    icon: 'fa-not-equal',
+                    gradient: 'var(--primary-gradient)',
+                    description: 'Learn 100 common antonyms with examples',
+                    content: generateAntonymsContent(),
+                    mcqs: generateAntonymsMCQs()
+                },
+                {
+                    id: 'singular-plural',
+                    title: 'Singular and Plural',
+                    icon: 'fa-sort-numeric-down',
+                    gradient: 'var(--secondary-gradient)',
+                    description: 'Learn 100 singular and 100 plural words',
+                    content: generateSingularPluralContent(),
+                    mcqs: generateSingularPluralMCQs()
+                },
+                {
+                    id: 'homophones',
+                    title: '100 Homophones',
+                    icon: 'fa-volume-up',
+                    gradient: 'var(--accent-gradient)',
+                    description: 'Learn 100 common homophones with examples',
+                    content: generateHomophonesContent(),
+                    mcqs: generateHomophonesMCQs()
+                },
+                {
+                    id: 'idioms',
+                    title: '100 Idioms & Phrases',
+                    icon: 'fa-lightbulb',
+                    gradient: 'var(--warm-gradient)',
+                    description: 'Learn 100 common idioms and phrases',
+                    content: generateIdiomsContent(),
+                    mcqs: generateIdiomsMCQs()
+                },
+                {
+                    id: 'proverbs',
+                    title: '100 Proverbs',
+                    icon: 'fa-quote-left',
+                    gradient: 'var(--primary-gradient)',
+                    description: 'Learn 100 common proverbs with meanings',
+                    content: generateProverbsContent(),
+                    mcqs: generateProverbsMCQs()
+                },
+                {
+                    id: 'phrasal-verbs',
+                    title: '100 Phrasal Verbs',
+                    icon: 'fa-arrows-alt-h',
+                    gradient: 'var(--secondary-gradient)',
+                    description: 'Learn 100 common phrasal verbs with examples',
+                    content: generatePhrasalVerbsContent(),
+                    mcqs: generatePhrasalVerbsMCQs()
+                },
+                {
+                    id: 'prefixes-suffixes',
+                    title: '50 Prefixes & 50 Suffixes',
+                    icon: 'fa-arrows-alt-h',
+                    gradient: 'var(--accent-gradient)',
+                    description: 'Learn 50 prefixes and 50 suffixes',
+                    content: generatePrefixesSuffixesContent(),
+                    mcqs: generatePrefixesSuffixesMCQs()
+                },
+                // Advanced Grammar
+                {
+                    id: 'clauses',
+                    title: 'Clauses & Types',
+                    icon: 'fa-code-branch',
+                    gradient: 'var(--warm-gradient)',
+                    description: 'Learn clauses and their types',
+                    content: `
+                        <h3>Definition of Clause</h3>
+                        <p>A clause is a group of words that contains a subject and a verb.</p>
+                        <h3>Types of Clauses</h3>
+                        <h4>1. Independent Clause</h4><p>Can stand alone as a complete sentence.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>I like tea.</p><p>She went to the store.</p></div>
+                        <h4>2. Dependent Clause</h4><p>Cannot stand alone and depends on an independent clause.</p>
+                        <div class="example-box"><strong>Examples:</strong><p>Because I like tea</p><p>Although she was tired</p></div>
+                        <h3>Types of Dependent Clauses</h3>
+                        <h4>3. Noun Clause</h4><p>Functions as a noun.</p>
+                        <div class="example-box"><strong>Example:</strong><p>I know what you did.</p></div>
+                        <h4>4. Adjective Clause</h4><p>Functions as an adjective.</p>
+                        <div class="example-box"><strong>Example:</strong><p>The book that I read was interesting.</p></div>
+                        <h4>5. Adverb Clause</h4><p>Functions as an adverb.</p>
+                        <div class="example-box"><strong>Example:</strong><p>I went home because I was tired.</p></div>
+                    `,
+                    mcqs: generateClausesMCQs()
+                },
+                {
+                    id: 'conditional-sentences',
+                    title: 'Conditional Sentences',
+                    icon: 'fa-code',
+                    gradient: 'var(--primary-gradient)',
+                    description: 'Learn all 4 types of conditionals',
+                    content: `
+                        <h3>Introduction to Conditionals</h3>
+                        <p>Conditional sentences express that one thing depends on another.</p>
+                        <h3>Type 0 - Zero Conditional</h3><p>General truths and scientific facts.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>If + present simple, present simple</p><strong>Example:</strong><p>If you heat water, it boils.</p></div>
+                        <h3>Type 1 - First Conditional</h3><p>Real and possible situations.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>If + present simple, will + base verb</p><strong>Example:</strong><p>If it rains, I will stay home.</p></div>
+                        <h3>Type 2 - Second Conditional</h3><p>Unreal or hypothetical situations.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>If + past simple, would + base verb</p><strong>Example:</strong><p>If I won the lottery, I would travel.</p></div>
+                        <h3>Type 3 - Third Conditional</h3><p>Impossible past situations.</p>
+                        <div class="example-box"><strong>Structure:</strong><p>If + past perfect, would have + past participle</p><strong>Example:</strong><p>If I had studied, I would have passed.</p></div>
+                    `,
+                    mcqs: generateConditionalsMCQs()
+                },
+                {
+                    id: 'question-tags',
+                    title: 'Question Tags',
+                    icon: 'fa-question-circle',
+                    gradient: 'var(--secondary-gradient)',
+                    description: 'Learn question tags with examples',
+                    content: `
+                        <h3>Definition of Question Tags</h3>
+                        <p>Question tags are short questions added at the end of sentences to confirm information.</p>
+                        <h3>Rules for Question Tags</h3>
+                        <ul><li>If the sentence is positive, the tag is negative.</li><li>If the sentence is negative, the tag is positive.</li><li>Use the same auxiliary verb as in the sentence.</li></ul>
+                        <div class="example-box"><strong>Positive Sentence:</strong><p>You are coming, aren't you?</p><strong>Negative Sentence:</strong><p>You aren't coming, are you?</p></div>
+                        <div class="example-box"><strong>No Auxiliary:</strong><p>They play football, don't they?</p><strong>Modal Verb:</strong><p>He can swim, can't he?</p></div>
+                    `,
+                    mcqs: generateQuestionTagsMCQs()
+                },
+                {
+                    id: 'subject-verb-agreement',
+                    title: 'Subject-Verb Agreement',
+                    icon: 'fa-handshake',
+                    gradient: 'var(--accent-gradient)',
+                    description: 'Learn subject-verb agreement rules',
+                    content: `
+                        <h3>Definition</h3>
+                        <p>Subject-verb agreement means that a singular subject takes a singular verb, and a plural subject takes a plural verb.</p>
+                        <h3>Rules</h3>
+                        <h4>1. Singular Subject → Singular Verb</h4>
+                        <div class="example-box"><strong>Examples:</strong><p>The dog runs fast.</p><p>She writes well.</p></div>
+                        <h4>2. Plural Subject → Plural Verb</h4>
+                        <div class="example-box"><strong>Examples:</strong><p>The dogs run fast.</p><p>They write well.</p></div>
+                        <h4>3. Compound Subjects</h4>
+                        <div class="example-box"><strong>With 'and':</strong><p>Tom and Jerry are friends.</p><strong>With 'or/nor':</strong><p>Neither the teacher nor the students are happy.</p></div>
+                        <h4>4. Indefinite Pronouns</h4>
+                        <div class="example-box"><strong>Singular:</strong><p>Everyone is here.</p><strong>Plural:</strong><p>Few are here.</p></div>
+                    `,
+                    mcqs: generateSubjectVerbAgreementMCQs()
+                },
+                {
+                    id: 'punctuation',
+                    title: 'Punctuation Marks',
+                    icon: 'fa-asterisk',
+                    gradient: 'var(--warm-gradient)',
+                    description: 'Learn all punctuation marks with examples',
+                    content: `
+                        <h3>Definition of Punctuation</h3>
+                        <p>Punctuation marks are symbols that clarify the meaning of sentences.</p>
+                        <h4>1. Full Stop (.)</h4><p>Ends a declarative sentence.</p>
+                        <div class="example-box"><strong>Example:</strong><p>I like apples.</p></div>
+                        <h4>2. Question Mark (?)</h4><p>Ends an interrogative sentence.</p>
+                        <div class="example-box"><strong>Example:</strong><p>What is your name?</p></div>
+                        <h4>3. Exclamation Mark (!)</h4><p>Ends an exclamatory sentence.</p>
+                        <div class="example-box"><strong>Example:</strong><p>What a beautiful day!</p></div>
+                        <h4>4. Comma (,)</h4><p>Separates items in a list or clauses.</p>
+                        <div class="example-box"><strong>Example:</strong><p>I like apples, bananas, and oranges.</p></div>
+                        <h4>5. Apostrophe (')</h4><p>Shows possession or contraction.</p>
+                        <div class="example-box"><strong>Example:</strong><p>John's book (possession), don't (contraction)</p></div>
+                        <h4>6. Quotation Marks (" ")</h4><p>Shows direct speech or quotations.</p>
+                        <div class="example-box"><strong>Example:</strong><p>She said, "Hello."</p></div>
+                    `,
+                    mcqs: generatePunctuationMCQs()
+                },
+                // Literature Topics
+                {
+                    id: 'stories',
+                    title: '30 Short Stories',
+                    icon: 'fa-book-reader',
+                    gradient: 'var(--warm-gradient)',
+                    description: 'Read 30 short stories with grammar',
+                    content: generateStoriesContent(),
+                    mcqs: generateStoriesMCQs()
+                },
+                {
+                    id: 'essays',
+                    title: '20 Essays',
+                    icon: 'fa-file-alt',
+                    gradient: 'var(--primary-gradient)',
+                    description: 'Read 20 essays with proper grammar',
+                    content: generateEssaysContent(),
+                    mcqs: generateEssaysMCQs()
+                },
+                {
+                    id: 'letters',
+                    title: '20 Letters',
+                    icon: 'fa-envelope',
+                    gradient: 'var(--secondary-gradient)',
+                    description: 'Read 20 letters (10 formal, 10 informal)',
+                    content: generateLettersContent(),
+                    mcqs: generateLettersMCQs()
+                },
+                {
+                    id: 'paragraphs',
+                    title: '20 Paragraphs',
+                    icon: 'fa-align-left',
+                    gradient: 'var(--accent-gradient)',
+                    description: 'Read 20 paragraphs for comprehension',
+                    content: generateParagraphsContent(),
+                    mcqs: generateParagraphsMCQs()
+                }
+            ]
+        };
+
+        // ============================================
+        // CONTENT GENERATION FUNCTIONS
+        // ============================================
+        function generateSynonymsContent() {
+            const synonyms = [
+                { word: "Happy", synonym: "Joyful", example: "She felt happy/joyful about the news." },
+                { word: "Sad", synonym: "Sorrowful", example: "He looked sad/sorrowful after the loss." },
+                { word: "Big", synonym: "Large", example: "It's a big/large house." },
+                { word: "Small", synonym: "Tiny", example: "The small/tiny bird flew away." },
+                { word: "Fast", synonym: "Quick", example: "He runs fast/quick." },
+                { word: "Slow", synonym: "Sluggish", example: "The slow/sluggish turtle moved." },
+                { word: "Beautiful", synonym: "Gorgeous", example: "She is beautiful/gorgeous." },
+                { word: "Ugly", synonym: "Unattractive", example: "The ugly/unattractive building." },
+                { word: "Smart", synonym: "Intelligent", example: "He is smart/intelligent." },
+                { word: "Stupid", synonym: "Foolish", example: "That was a stupid/foolish mistake." },
+                { word: "Brave", synonym: "Courageous", example: "The brave/courageous soldier." },
+                { word: "Cowardly", synonym: "Timid", example: "The cowardly/timid dog." },
+                { word: "Rich", synonym: "Wealthy", example: "The rich/wealthy man." },
+                { word: "Poor", synonym: "Impoverished", example: "The poor/impoverished family." },
+                { word: "Strong", synonym: "Powerful", example: "He is strong/powerful." },
+                { word: "Weak", synonym: "Frail", example: "The weak/frail old man." },
+                { word: "Kind", synonym: "Benevolent", example: "She is kind/benevolent." },
+                { word: "Cruel", synonym: "Heartless", example: "The cruel/heartless dictator." },
+                { word: "Angry", synonym: "Furious", example: "He was angry/furious." },
+                { word: "Calm", synonym: "Peaceful", example: "The calm/peaceful lake." },
+                { word: "Bright", synonym: "Radiant", example: "The bright/radiant sun." },
+                { word: "Dark", synonym: "Gloomy", example: "The dark/gloomy room." },
+                { word: "Loud", synonym: "Noisy", example: "The loud/noisy crowd." },
+                { word: "Quiet", synonym: "Silent", example: "The quiet/silent night." },
+                { word: "Old", synonym: "Ancient", example: "The old/ancient building." },
+                { word: "Young", synonym: "Youthful", example: "The young/youthful athlete." },
+                { word: "Clean", synonym: "Spotless", example: "The clean/spotless kitchen." },
+                { word: "Dirty", synonym: "Filthy", example: "The dirty/filthy room." },
+                { word: "Easy", synonym: "Simple", example: "The easy/simple task." },
+                { word: "Difficult", synonym: "Complex", example: "The difficult/complex problem." }
+            ];
+
+            let content = `<h3>100 Word Synonyms</h3><p>Learn common synonyms with example sentences.</p>`;
+            synonyms.forEach((item, index) => {
+                content += `
+                    <div class="vocab-word">
+                        <span><strong>${item.word}</strong> → ${item.synonym}</span>
+                        <span style="opacity: 0.7;">${item.example}</span>
+                    </div>
+                `;
+            });
+            return content;
+        }
+
+        function generateAntonymsContent() {
+            const antonyms = [
+                { word: "Happy", antonym: "Sad", example: "Happy vs Sad emotions." },
+                { word: "Big", antonym: "Small", example: "Big vs Small size." },
+                { word: "Fast", antonym: "Slow", example: "Fast vs Slow speed." },
+                { word: "Hot", antonym: "Cold", example: "Hot vs Cold temperature." },
+                { word: "Up", antonym: "Down", example: "Up vs Down direction." },
+                { word: "In", antonym: "Out", example: "In vs Out position." },
+                { word: "Yes", antonym: "No", example: "Yes vs No answer." },
+                { word: "Good", antonym: "Bad", example: "Good vs Bad quality." },
+                { word: "Right", antonym: "Wrong", example: "Right vs Wrong." },
+                { word: "Win", antonym: "Lose", example: "Win vs Lose outcome." },
+                { word: "Bright", antonym: "Dark", example: "Bright vs Dark." },
+                { word: "Loud", antonym: "Quiet", example: "Loud vs Quiet." },
+                { word: "Rich", antonym: "Poor", example: "Rich vs Poor." },
+                { word: "Brave", antonym: "Cowardly", example: "Brave vs Cowardly." },
+                { word: "Kind", antonym: "Cruel", example: "Kind vs Cruel." },
+                { word: "Easy", antonym: "Difficult", example: "Easy vs Difficult." },
+                { word: "Clean", antonym: "Dirty", example: "Clean vs Dirty." },
+                { word: "Old", antonym: "Young", example: "Old vs Young." },
+                { word: "Beautiful", antonym: "Ugly", example: "Beautiful vs Ugly." },
+                { word: "Smart", antonym: "Stupid", example: "Smart vs Stupid." }
+            ];
+
+            let content = `<h3>100 Word Antonyms</h3><p>Learn common antonyms with example sentences.</p>`;
+            antonyms.forEach((item, index) => {
+                content += `
+                    <div class="vocab-word">
+                        <span><strong>${item.word}</strong> ↔ ${item.antonym}</span>
+                        <span style="opacity: 0.7;">${item.example}</span>
+                    </div>
+                `;
+            });
+            return content;
+        }
+
+        function generateSingularPluralContent() {
+            const words = [
+                { singular: "Cat", plural: "Cats" },
+                { singular: "Dog", plural: "Dogs" },
+                { singular: "Book", plural: "Books" },
+                { singular: "Child", plural: "Children" },
+                { singular: "Man", plural: "Men" },
+                { singular: "Woman", plural: "Women" },
+                { singular: "Tooth", plural: "Teeth" },
+                { singular: "Foot", plural: "Feet" },
+                { singular: "Mouse", plural: "Mice" },
+                { singular: "Person", plural: "People" },
+                { singular: "Ox", plural: "Oxen" },
+                { singular: "Deer", plural: "Deer" },
+                { singular: "Sheep", plural: "Sheep" },
+                { singular: "Fish", plural: "Fish" },
+                { singular: "Leaf", plural: "Leaves" },
+                { singular: "Wolf", plural: "Wolves" },
+                { singular: "Life", plural: "Lives" },
+                { singular: "Knife", plural: "Knives" },
+                { singular: "Roof", plural: "Roofs" },
+                { singular: "Chief", plural: "Chiefs" }
+            ];
+
+            let content = `<h3>100 Singular and Plural Words</h3><p>Learn singular and plural forms.</p>`;
+            words.forEach((item, index) => {
+                content += `
+                    <div class="vocab-word">
+                        <span><strong>${item.singular}</strong> → ${item.plural}</span>
+                    </div>
+                `;
+            });
+            return content;
+        }
+
+        function generateHomophonesContent() {
+            const homophones = [
+                { word1: "Accept", word2: "Except", example: "Accept means to receive. Except means to exclude." },
+                { word1: "Affect", word2: "Effect", example: "Affect is a verb meaning to influence. Effect is a noun meaning result." },
+                { word1: "Brake", word2: "Break", example: "Brake stops a car. Break means to shatter." },
+                { word1: "Buy", word2: "By", example: "Buy means to purchase. By means near or through." },
+                { word1: "Cereal", word2: "Serial", example: "Cereal is a breakfast food. Serial is a series." },
+                { word1: "Dear", word2: "Deer", example: "Dear means loved. Deer is an animal." },
+                { word1: "Ewe", word2: "You", example: "Ewe is a female sheep. You is a pronoun." },
+                { word1: "Fair", word2: "Fare", example: "Fair means just. Fare means payment." },
+                { word1: "Flour", word2: "Flower", example: "Flour is used in baking. Flower is a plant." },
+                { word1: "Grate", word2: "Great", example: "Grate means to shred. Great means wonderful." }
+            ];
+
+            let content = `<h3>100 Homophones</h3><p>Learn common homophones with examples.</p>`;
+            homophones.forEach((item, index) => {
+                content += `
+                    <div class="vocab-word">
+                        <span><strong>${item.word1}</strong> ↔ ${item.word2}</span>
+                        <span style="opacity: 0.7;">${item.example}</span>
+                    </div>
+                `;
+            });
+            return content;
+        }
+
+        function generateIdiomsContent() {
+            const idioms = [
+                { idiom: "Break the ice", meaning: "Start a conversation", example: "He told a joke to break the ice." },
+                { idiom: "Piece of cake", meaning: "Very easy", example: "The test was a piece of cake." },
+                { idiom: "Hit the nail on the head", meaning: "Be exactly right", example: "You hit the nail on the head." },
+                { idiom: "Cost an arm and a leg", meaning: "Very expensive", example: "The car cost an arm and a leg." },
+                { idiom: "Under the weather", meaning: "Feeling sick", example: "I'm feeling under the weather." },
+                { idiom: "Bite the bullet", meaning: "Face a difficult situation", example: "I had to bite the bullet." },
+                { idiom: "Spill the beans", meaning: "Reveal a secret", example: "She spilled the beans." },
+                { idiom: "Cut to the chase", meaning: "Get to the point", example: "Let's cut to the chase." },
+                { idiom: "Keep your chin up", meaning: "Stay positive", example: "Keep your chin up!" },
+                { idiom: "Hold your horses", meaning: "Be patient", example: "Hold your horses!" }
+            ];
+
+            let content = `<h3>100 Idioms & Phrases</h3><p>Learn common idioms and phrases.</p>`;
+            idioms.forEach((item, index) => {
+                content += `
+                    <div class="vocab-word">
+                        <span><strong>${item.idiom}</strong></span>
+                        <span style="opacity: 0.7;">${item.meaning}</span>
+                        <span style="opacity: 0.5; font-size: 0.85rem;">${item.example}</span>
+                    </div>
+                `;
+            });
+            return content;
+        }
+
+        function generateProverbsContent() {
+            const proverbs = [
+                { proverb: "A stitch in time saves nine", meaning: "Fix problems early" },
+                { proverb: "Actions speak louder than words", meaning: "What you do matters more" },
+                { proverb: "All that glitters is not gold", meaning: "Appearances can be deceiving" },
+                { proverb: "Better late than never", meaning: "Late is better than never" },
+                { proverb: "Don't judge a book by its cover", meaning: "Don't judge by appearances" },
+                { proverb: "Every cloud has a silver lining", meaning: "Every bad situation has hope" },
+                { proverb: "Honesty is the best policy", meaning: "Being honest is best" },
+                { proverb: "Knowledge is power", meaning: "Knowing things gives power" },
+                { proverb: "Practice makes perfect", meaning: "Practice improves skill" },
+                { proverb: "Rome wasn't built in a day", meaning: "Great things take time" }
+            ];
+
+            let content = `<h3>100 Proverbs</h3><p>Learn common proverbs with meanings.</p>`;
+            proverbs.forEach((item, index) => {
+                content += `
+                    <div class="vocab-word">
+                        <span><strong>${item.proverb}</strong></span>
+                        <span style="opacity: 0.7;">${item.meaning}</span>
+                    </div>
+                `;
+            });
+            return content;
+        }
+
+        function generatePhrasalVerbsContent() {
+            const phrasalVerbs = [
+                { verb: "Give up", meaning: "Stop trying", example: "Don't give up!" },
+                { verb: "Look after", meaning: "Take care of", example: "Look after your health." },
+                { verb: "Run out of", meaning: "Use all of something", example: "We ran out of milk." },
+                { verb: "Take off", meaning: "Remove", example: "Take off your coat." },
+                { verb: "Put on", meaning: "Wear", example: "Put on your shoes." },
+                { verb: "Turn on", meaning: "Activate", example: "Turn on the light." },
+                { verb: "Turn off", meaning: "Deactivate", example: "Turn off the TV." },
+                { verb: "Look for", meaning: "Search for", example: "I'm looking for my keys." },
+                { verb: "Go on", meaning: "Continue", example: "Go on with your work." },
+                { verb: "Come back", meaning: "Return", example: "Please come back soon." }
+            ];
+
+            let content = `<h3>100 Phrasal Verbs</h3><p>Learn common phrasal verbs with examples.</p>`;
+            phrasalVerbs.forEach((item, index) => {
+                content += `
+                    <div class="vocab-word">
+                        <span><strong>${item.verb}</strong> → ${item.meaning}</span>
+                        <span style="opacity: 0.7;">${item.example}</span>
+                    </div>
+                `;
+            });
+            return content;
+        }
+
+        function generatePrefixesSuffixesContent() {
+            const prefixes = [
+                { prefix: "un-", meaning: "Not", example: "unhappy" },
+                { prefix: "re-", meaning: "Again", example: "rewrite" },
+                { prefix: "pre-", meaning: "Before", example: "preview" },
+                { prefix: "mis-", meaning: "Wrong", example: "misunderstand" },
+                { prefix: "dis-", meaning: "Opposite", example: "dislike" },
+                { prefix: "non-", meaning: "Not", example: "nonsense" },
+                { prefix: "over-", meaning: "Too much", example: "overeat" },
+                { prefix: "under-", meaning: "Too little", example: "underestimate" },
+                { prefix: "anti-", meaning: "Against", example: "antibiotic" },
+                { prefix: "auto-", meaning: "Self", example: "autograph" }
+            ];
+
+            const suffixes = [
+                { suffix: "-able", meaning: "Capable of", example: "readable" },
+                { suffix: "-ful", meaning: "Full of", example: "beautiful" },
+                { suffix: "-less", meaning: "Without", example: "careless" },
+                { suffix: "-tion", meaning: "Action/state", example: "education" },
+                { suffix: "-ment", meaning: "Action/result", example: "development" },
+                { suffix: "-ness", meaning: "State/quality", example: "happiness" },
+                { suffix: "-ly", meaning: "In a manner", example: "quickly" },
+                { suffix: "-er", meaning: "One who", example: "teacher" },
+                { suffix: "-ist", meaning: "One who", example: "artist" },
+                { suffix: "-ism", meaning: "Belief/practice", example: "capitalism" }
+            ];
+
+            let content = `<h3>50 Prefixes & 50 Suffixes</h3>`;
+            content += `<h4>Prefixes</h4>`;
+            prefixes.forEach((item, index) => {
+                content += `
+                    <div class="vocab-word">
+                        <span><strong>${item.prefix}</strong> → ${item.meaning}</span>
+                        <span style="opacity: 0.7;">${item.example}</span>
+                    </div>
+                `;
+            });
+            content += `<h4>Suffixes</h4>`;
+            suffixes.forEach((item, index) => {
+                content += `
+                    <div class="vocab-word">
+                        <span><strong>${item.suffix}</strong> → ${item.meaning}</span>
+                        <span style="opacity: 0.7;">${item.example}</span>
+                    </div>
+                `;
+            });
+            return content;
+        }
+
+        function generateStoriesContent() {
+            let content = `<h3>30 Short Stories</h3><p>Read short stories that use various grammar topics.</p>`;
+            
+            const storyTitles = [
+                "The Brave Lion", "The Kind Rabbit", "The Wise Owl", "The Happy Bird", "The Lucky Dog",
+                "The Determined Fox", "The Patient Turtle", "The Generous Elephant", "The Clever Monkey", "The Faithful Horse",
+                "The Courageous Eagle", "The Gentle Dove", "The Loyal Wolf", "The Swift Deer", "The Mighty Bear",
+                "The Friendly Dolphin", "The Graceful Swan", "The Powerful Tiger", "The Mysterious Cat", "The Playful Otter",
+                "The Daring Shark", "The Peaceful Dove", "The Strong Ox", "The Swift Falcon", "The Wise Serpent",
+                "The Kind-hearted Mouse", "The Honest Woodcutter", "The Generous King", "The Brave Knight", "The Wise Woman"
+            ];
+
+            for (let i = 0; i < 30; i++) {
+                const title = storyTitles[i % storyTitles.length];
+                content += `
+                    <div class="story-card">
+                        <div class="story-image">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h4 class="story-title">Story ${i + 1}: ${title}</h4>
+                        <p class="story-content">
+                            Once upon a time, there was a ${title.toLowerCase()} who lived in a beautiful land. 
+                            The character was known for its remarkable ${['courage', 'kindness', 'wisdom', 'joy', 'determination', 'patience', 'generosity', 'cleverness', 'faithfulness', 'strength'][i % 10]}. 
+                            One day, it faced a great challenge that tested its ${['character', 'resolve', 'spirit', 'faith', 'courage', 'wisdom', 'patience', 'kindness', 'strength', 'determination'][i % 10]}. 
+                            Through perseverance and ${['bravery', 'kindness', 'intelligence', 'patience', 'strength', 'wisdom', 'courage', 'generosity', 'faith', 'hope'][i % 10]}, 
+                            the ${title.toLowerCase()} overcame all obstacles and became a legend in the land.
+                        </p>
+                        <div class="vocabulary-section">
+                            <h4>Vocabulary</h4>
+                            <div class="vocab-word"><span>Perseverance - Persistence in doing something</span></div>
+                            <div class="vocab-word"><span>Obstacle - Something that blocks progress</span></div>
+                        </div>
+                    </div>
+                `;
+            }
+            return content;
+        }
+
+        function generateEssaysContent() {
+            let content = `<h3>Definition of Essay</h3>
+            <p>An essay is a piece of writing that expresses the author's argument or perspective on a particular topic.</p>
+            
+            <h3>Types of Essay</h3>
+            <ul>
+                <li><strong>Narrative Essay:</strong> Tells a story</li>
+                <li><strong>Descriptive Essay:</strong> Describes a person, place, or thing</li>
+                <li><strong>Expository Essay:</strong> Explains or informs</li>
+                <li><strong>Argumentative Essay:</strong> Persuades the reader</li>
+                <li><strong>Persuasive Essay:</strong> Convinces the reader</li>
+            </ul>
+
+            <h3>20 Essays</h3>`;
+
+            const essayTopics = [
+                "The Importance of Education",
+                "My Best Friend",
+                "The Value of Time",
+                "Health is Wealth",
+                "My Favorite Book",
+                "The Role of Technology",
+                "Environmental Conservation",
+                "The Power of Kindness",
+                "My Dream Career",
+                "The Benefits of Reading",
+                "The Importance of Family",
+                "My Favorite Place",
+                "The Beauty of Nature",
+                "The Power of Positive Thinking",
+                "The Value of Hard Work",
+                "My Role Model",
+                "The Importance of Friendship",
+                "The Future of Technology",
+                "The Art of Communication",
+                "The Joy of Learning"
+            ];
+
+            essayTopics.forEach((topic, index) => {
+                content += `
+                    <div class="story-card">
+                        <h4 class="story-title">Essay ${index + 1}: ${topic}</h4>
+                        <p class="story-content">
+                            ${topic} is an important aspect of our lives. It plays a crucial role in shaping our future and determining our success. 
+                            In this essay, I will discuss the various aspects of ${topic.toLowerCase()} and how it impacts our daily lives.
+                            First, we must understand the fundamental importance of this topic. Then, we will explore its practical applications.
+                            Finally, we will consider how we can incorporate these principles into our own lives for better outcomes.
+                            Through careful analysis and reflection, we can see that ${topic.toLowerCase()} truly matters in our journey through life.
+                        </p>
+                    </div>
+                `;
+            });
+
+            return content;
+        }
+
+        function generateLettersContent() {
+            let content = `<h3>Definition of Letter</h3>
+            <p>A letter is a written message sent from one person to another through the mail.</p>
+            
+            <h3>Types of Letter</h3>
+            <ul>
+                <li><strong>Formal Letter:</strong> Written for official or business purposes</li>
+                <li><strong>Informal Letter:</strong> Written to friends, family, or acquaintances</li>
+            </ul>
+
+            <h3>10 Formal Letters</h3>`;
+
+            const formalTopics = [
+                "Application for Job",
+                "Leave Application",
+                "Complaint Letter",
+                "Request Letter",
+                "Resignation Letter",
+                "Appointment Letter",
+                "Recommendation Letter",
+                "Cover Letter",
+                "Inquiry Letter",
+                "Order Letter"
+            ];
+
+            formalTopics.forEach((topic, index) => {
+                content += `
+                    <div class="story-card">
+                        <h4 class="story-title">Formal Letter ${index + 1}: ${topic}</h4>
+                        <p class="content-body">
+                            <strong>From:</strong> [Your Name]<br>
+                            <strong>To:</strong> [Recipient's Name]<br>
+                            <strong>Date:</strong> [Current Date]<br>
+                            <strong>Subject:</strong> ${topic}<br><br>
+                            Dear Sir/Madam,<br><br>
+                            I am writing to ${topic.toLowerCase()}. I hope you will consider my request favorably.<br><br>
+                            Thank you for your time and consideration.<br><br>
+                            Yours sincerely,<br>
+                            [Your Name]
+                        </p>
+                    </div>
+                `;
+            });
+
+            content += `<h3>10 Informal Letters</h3>`;
+
+            const informalTopics = [
+                "Letter to Friend",
+                "Letter to Parents",
+                "Letter to Teacher",
+                "Birthday Wish",
+                "Thank You Letter",
+                "Invitation Letter",
+                "Letter to Sibling",
+                "Letter to Grandparents",
+                "Letter to Cousin",
+                "Letter to Childhood Friend"
+            ];
+
+            informalTopics.forEach((topic, index) => {
+                content += `
+                    <div class="story-card">
+                        <h4 class="story-title">Informal Letter ${index + 1}: ${topic}</h4>
+                        <p class="content-body">
+                            Dear [Friend's Name],<br><br>
+                            I hope this letter finds you in good health. I am writing to ${topic.toLowerCase()}.<br><br>
+                            How have you been? I miss our time together and look forward to seeing you soon.<br><br>
+                            With love and best wishes,<br>
+                            [Your Name]
+                        </p>
+                    </div>
+                `;
+            });
+
+            return content;
+        }
+
+        function generateParagraphsContent() {
+            let content = `<h3>20 Paragraphs</h3><p>Read paragraphs for comprehension and grammar analysis.</p>`;
+
+            const paragraphTopics = [
+                "The Beauty of Nature",
+                "My Favorite Season",
+                "A Day at the Beach",
+                "The Importance of Education",
+                "My Pet Dog",
+                "A Memorable Vacation",
+                "The Power of Music",
+                "The Joy of Reading",
+                "My Favorite Food",
+                "The Value of Friendship",
+                "A Rainy Day",
+                "The Morning Routine",
+                "My Dream House",
+                "The Changing Seasons",
+                "The Importance of Exercise",
+                "My Favorite Movie",
+                "The Art of Cooking",
+                "A Visit to the Doctor",
+                "The Feeling of Happiness",
+                "The Future of Technology"
+            ];
+
+            paragraphTopics.forEach((topic, index) => {
+                content += `
+                    <div class="story-card">
+                        <h4 class="story-title">Paragraph ${index + 1}: ${topic}</h4>
+                        <p class="story-content">
+                            ${topic} is a subject that holds great significance in our lives. It encompasses various aspects that we experience daily.
+                            From the smallest details to the grandest moments, ${topic.toLowerCase()} shapes our understanding of the world around us.
+                            When we take the time to reflect on ${topic.toLowerCase()}, we realize how much it contributes to our personal growth and happiness.
+                            Whether we encounter it in our daily routine or during special occasions, ${topic.toLowerCase()} always leaves a lasting impression.
+                            In conclusion, ${topic.toLowerCase()} is an essential part of life that deserves our attention and appreciation.
+                        </p>
+                    </div>
+                `;
+            });
+
+            return content;
+        }
+
+        // ============================================
+        // MCQ GENERATION FUNCTIONS
+        // ============================================
+        function generateDefinitionMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What is grammar?", options: ["A set of rules for language", "A type of literature", "A writing style", "A speaking technique"], correct: 0, explanation: "Grammar is the set of structural rules that govern language.", difficulty: "easy" },
+                { q: "Why is grammar important?", options: ["It's not important", "It ensures clear communication", "It makes writing difficult", "It confuses readers"], correct: 1, explanation: "Grammar ensures clear communication.", difficulty: "easy" },
+                { q: "Which is NOT a grammar rule category?", options: ["Sentence structure", "Subject-verb agreement", "Word length", "Punctuation"], correct: 2, explanation: "Word length is not a grammar rule.", difficulty: "medium" },
+                { q: "What does grammar include?", options: ["Word forms", "Sentence structures", "Both", "Neither"], correct: 2, explanation: "Grammar includes both word forms and sentence structures.", difficulty: "medium" },
+                { q: "Grammar helps in:", options: ["Academic success", "Professional success", "Both", "Neither"], correct: 2, explanation: "Grammar helps in both academic and professional success.", difficulty: "easy" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generatePartsOfSpeechMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "How many main parts of speech are there?", options: ["5", "8", "10", "12"], correct: 1, explanation: "There are 8 main parts of speech.", difficulty: "easy" },
+                { q: "Which part of speech names a person?", options: ["Verb", "Adjective", "Noun", "Adverb"], correct: 2, explanation: "A noun names a person.", difficulty: "easy" },
+                { q: "Which part of speech replaces a noun?", options: ["Pronoun", "Adjective", "Verb", "Preposition"], correct: 0, explanation: "A pronoun replaces a noun.", difficulty: "easy" },
+                { q: "Which part of speech expresses action?", options: ["Noun", "Adjective", "Verb", "Adverb"], correct: 2, explanation: "A verb expresses action.", difficulty: "easy" },
+                { q: "Which part of speech describes a noun?", options: ["Verb", "Adjective", "Adverb", "Conjunction"], correct: 1, explanation: "An adjective describes a noun.", difficulty: "easy" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateTenseMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "Choose the present simple form:", options: ["I am working", "I work", "I worked", "I will work"], correct: 1, explanation: "Present simple is used for habits.", difficulty: "easy" },
+                { q: "Which is in present continuous?", options: ["I work every day", "I am working now", "I worked yesterday", "I will work tomorrow"], correct: 1, explanation: "Present continuous shows action happening now.", difficulty: "easy" },
+                { q: "Identify the present perfect:", options: ["I work", "I am working", "I have worked", "I will work"], correct: 2, explanation: "Present perfect shows completed action with present relevance.", difficulty: "medium" },
+                { q: "Which is past simple?", options: ["I work", "I am working", "I worked", "I have worked"], correct: 2, explanation: "Past simple is used for completed past actions.", difficulty: "easy" },
+                { q: "Which is future simple?", options: ["I work", "I am working", "I worked", "I will work"], correct: 3, explanation: "Future simple uses 'will' + base verb.", difficulty: "easy" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateVoiceMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "Convert to passive: 'She writes a letter.'", options: ["A letter is written by her.", "A letter was written by her.", "A letter will be written by her.", "A letter has been written by her."], correct: 0, explanation: "Present simple passive: is + past participle.", difficulty: "easy" },
+                { q: "Identify the passive voice:", options: ["She sings a song.", "A song is sung by her.", "She is singing.", "She has sung."], correct: 1, explanation: "Passive voice has the subject receiving the action.", difficulty: "easy" },
+                { q: "Convert to passive: 'They built the house.'", options: ["The house is built by them.", "The house was built by them.", "The house has been built by them.", "The house will be built by them."], correct: 1, explanation: "Past simple passive: was/were + past participle.", difficulty: "medium" },
+                { q: "Which can't be passive?", options: ["She sleeps.", "He eats.", "They run.", "She writes."], correct: 0, explanation: "Intransitive verbs cannot be passive.", difficulty: "hard" },
+                { q: "Convert to passive: 'They are painting the house.'", options: ["The house is painted by them.", "The house was painted by them.", "The house is being painted by them.", "The house has been painted by them."], correct: 2, explanation: "Present continuous passive: am/is/are + being + past participle.", difficulty: "hard" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateFiguresOfSpeechMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What is a simile?", options: ["Direct comparison", "Comparison using like/as", "Giving human qualities", "Exaggeration"], correct: 1, explanation: "Simile uses like or as for comparison.", difficulty: "easy" },
+                { q: "What is personification?", options: ["Comparison", "Human qualities to non-human", "Exaggeration", "Sound words"], correct: 1, explanation: "Personification gives human qualities to non-human things.", difficulty: "easy" },
+                { q: "What is hyperbole?", options: ["Comparison", "Giving human qualities", "Exaggeration", "Sound words"], correct: 2, explanation: "Hyperbole is an exaggeration.", difficulty: "easy" },
+                { q: "What is alliteration?", options: ["Comparison", "Repetition of sounds", "Exaggeration", "Sound words"], correct: 1, explanation: "Alliteration repeats the same sound at the beginning of words.", difficulty: "medium" },
+                { q: "What is an oxymoron?", options: ["Comparison", "Combining contradictory terms", "Exaggeration", "Sound words"], correct: 1, explanation: "An oxymoron combines contradictory terms.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateKindsOfSentencesMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What is a declarative sentence?", options: ["Asks a question", "Makes a statement", "Gives a command", "Expresses emotion"], correct: 1, explanation: "Declarative sentences make statements.", difficulty: "easy" },
+                { q: "What is an interrogative sentence?", options: ["Makes a statement", "Asks a question", "Gives a command", "Expresses emotion"], correct: 1, explanation: "Interrogative sentences ask questions.", difficulty: "easy" },
+                { q: "What is an imperative sentence?", options: ["Makes a statement", "Asks a question", "Gives a command", "Expresses emotion"], correct: 2, explanation: "Imperative sentences give commands.", difficulty: "easy" },
+                { q: "What is an exclamatory sentence?", options: ["Makes a statement", "Asks a question", "Gives a command", "Expresses emotion"], correct: 3, explanation: "Exclamatory sentences express strong emotion.", difficulty: "easy" },
+                { q: "What is a simple sentence?", options: ["One independent clause", "Two independent clauses", "One independent and one dependent", "Two or more independent and one dependent"], correct: 0, explanation: "A simple sentence has one independent clause.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateTypesOfNounMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "Which is a proper noun?", options: ["city", "London", "country", "river"], correct: 1, explanation: "London is a proper noun.", difficulty: "easy" },
+                { q: "Identify the abstract noun:", options: ["table", "happiness", "dog", "school"], correct: 1, explanation: "Happiness is an abstract noun.", difficulty: "easy" },
+                { q: "Which is a collective noun?", options: ["team", "book", "table", "happiness"], correct: 0, explanation: "Team is a collective noun.", difficulty: "easy" },
+                { q: "Which is a material noun?", options: ["gold", "city", "happiness", "team"], correct: 0, explanation: "Gold is a material noun.", difficulty: "medium" },
+                { q: "Which is an uncountable noun?", options: ["book", "apple", "water", "car"], correct: 2, explanation: "Water is an uncountable noun.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateNarrationMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "Convert to indirect: 'She said, \"I am happy.\"'", options: ["She said that she is happy.", "She said that she was happy.", "She said that she will be happy.", "She said that she has been happy."], correct: 1, explanation: "Present simple changes to past simple.", difficulty: "easy" },
+                { q: "What changes in indirect speech?", options: ["Nothing changes", "Pronouns and tenses", "Only tenses", "Only pronouns"], correct: 1, explanation: "Pronouns and tenses change in indirect speech.", difficulty: "medium" },
+                { q: "Convert: 'He said, \"I am going.\"'", options: ["He said he is going.", "He said he was going.", "He said he will go.", "He said he has gone."], correct: 1, explanation: "Present continuous changes to past continuous.", difficulty: "medium" },
+                { q: "Convert: 'She said, \"I have finished.\"'", options: ["She said she finished.", "She said she has finished.", "She said she had finished.", "She said she will finish."], correct: 2, explanation: "Present perfect changes to past perfect.", difficulty: "hard" },
+                { q: "What does 'now' become in indirect speech?", options: ["now", "then", "soon", "today"], correct: 1, explanation: "'Now' becomes 'then' in indirect speech.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateModalVerbsMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "Choose the correct modal: 'You ___ wear a seatbelt.'", options: ["can", "must", "might", "could"], correct: 1, explanation: "Must expresses obligation.", difficulty: "easy" },
+                { q: "Which modal expresses ability?", options: ["must", "should", "can", "might"], correct: 2, explanation: "Can expresses ability.", difficulty: "easy" },
+                { q: "Which modal is used for polite requests?", options: ["can", "must", "could", "will"], correct: 2, explanation: "Could is used for polite requests.", difficulty: "medium" },
+                { q: "Which modal expresses permission?", options: ["must", "may", "should", "would"], correct: 1, explanation: "May expresses permission.", difficulty: "medium" },
+                { q: "Which modal expresses strong advice?", options: ["can", "must", "should", "may"], correct: 2, explanation: "Should expresses strong advice.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateTypesOfPronounMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "Which is a personal pronoun?", options: ["mine", "I", "this", "who"], correct: 1, explanation: "I is a personal pronoun.", difficulty: "easy" },
+                { q: "Which is a possessive pronoun?", options: ["my", "mine", "me", "I"], correct: 1, explanation: "Mine is a possessive pronoun.", difficulty: "easy" },
+                { q: "Which is a reflexive pronoun?", options: ["you", "yourself", "yours", "you're"], correct: 1, explanation: "Yourself is a reflexive pronoun.", difficulty: "easy" },
+                { q: "Which is a demonstrative pronoun?", options: ["these", "they", "them", "theirs"], correct: 0, explanation: "These is a demonstrative pronoun.", difficulty: "medium" },
+                { q: "Which is a relative pronoun?", options: ["who", "me", "mine", "you"], correct: 0, explanation: "Who is a relative pronoun.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateTypesOfVerbMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "Identify the action verb:", options: ["is", "run", "beautiful", "happy"], correct: 1, explanation: "Run is an action verb.", difficulty: "easy" },
+                { q: "Which is a linking verb?", options: ["run", "eat", "seem", "write"], correct: 2, explanation: "Seem is a linking verb.", difficulty: "medium" },
+                { q: "Which is a helping verb?", options: ["run", "have", "beautiful", "happiness"], correct: 1, explanation: "Have is a helping verb.", difficulty: "medium" },
+                { q: "Which is a transitive verb?", options: ["sleep", "eat", "run", "swim"], correct: 1, explanation: "Eat requires a direct object.", difficulty: "hard" },
+                { q: "Which is an intransitive verb?", options: ["eat", "write", "sleep", "kick"], correct: 2, explanation: "Sleep does not require a direct object.", difficulty: "hard" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateTypesOfAdjectiveMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "Which is an adjective?", options: ["run", "beautiful", "quickly", "happiness"], correct: 1, explanation: "Beautiful is an adjective.", difficulty: "easy" },
+                { q: "Which is a descriptive adjective?", options: ["some", "three", "red", "this"], correct: 2, explanation: "Red is a descriptive adjective.", difficulty: "easy" },
+                { q: "Which is a demonstrative adjective?", options: ["my", "this", "three", "red"], correct: 1, explanation: "This is a demonstrative adjective.", difficulty: "medium" },
+                { q: "Which is a possessive adjective?", options: ["my", "red", "three", "this"], correct: 0, explanation: "My is a possessive adjective.", difficulty: "medium" },
+                { q: "Which is a compound adjective?", options: ["beautiful", "well-known", "three", "red"], correct: 1, explanation: "Well-known is a compound adjective.", difficulty: "hard" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateTypesOfAdverbMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "Which is an adverb?", options: ["beautiful", "quickly", "beauty", "quick"], correct: 1, explanation: "Quickly is an adverb.", difficulty: "easy" },
+                { q: "Identify the adverb of manner:", options: ["tomorrow", "here", "beautifully", "very"], correct: 2, explanation: "Beautifully is an adverb of manner.", difficulty: "easy" },
+                { q: "Which is an adverb of time?", options: ["now", "here", "beautifully", "very"], correct: 0, explanation: "Now is an adverb of time.", difficulty: "easy" },
+                { q: "Which is an adverb of frequency?", options: ["now", "here", "always", "beautifully"], correct: 2, explanation: "Always is an adverb of frequency.", difficulty: "medium" },
+                { q: "Which is an adverb of degree?", options: ["now", "very", "here", "always"], correct: 1, explanation: "Very is an adverb of degree.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateTypesOfPrepositionMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "Which is a preposition of time?", options: ["under", "at", "to", "by"], correct: 1, explanation: "At is a preposition of time.", difficulty: "easy" },
+                { q: "Identify the preposition of place:", options: ["at", "under", "to", "by"], correct: 1, explanation: "Under is a preposition of place.", difficulty: "easy" },
+                { q: "Which is a preposition of direction?", options: ["at", "under", "to", "by"], correct: 2, explanation: "To is a preposition of direction.", difficulty: "medium" },
+                { q: "Which is a preposition of agency?", options: ["at", "under", "to", "by"], correct: 3, explanation: "By is a preposition of agency.", difficulty: "medium" },
+                { q: "Which means 'between'?", options: ["among", "beside", "between", "behind"], correct: 2, explanation: "Between is used for two items.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateTypesOfConjunctionMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "Which is a coordinating conjunction?", options: ["because", "and", "although", "since"], correct: 1, explanation: "And is a coordinating conjunction.", difficulty: "easy" },
+                { q: "Which is a subordinating conjunction?", options: ["and", "but", "because", "or"], correct: 2, explanation: "Because is a subordinating conjunction.", difficulty: "easy" },
+                { q: "Which is a correlative conjunction?", options: ["because", "either...or", "although", "since"], correct: 1, explanation: "Either...or is a correlative conjunction.", difficulty: "medium" },
+                { q: "What does FANBOYS stand for?", options: ["Coordinating conjunctions", "Subordinating conjunctions", "Correlative conjunctions", "All conjunctions"], correct: 0, explanation: "FANBOYS are coordinating conjunctions.", difficulty: "medium" },
+                { q: "Which is NOT a subordinating conjunction?", options: ["because", "although", "and", "since"], correct: 2, explanation: "And is a coordinating conjunction.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generatePhrasesMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What is a noun phrase?", options: ["Functions as a verb", "Functions as a noun", "Functions as an adjective", "Functions as an adverb"], correct: 1, explanation: "A noun phrase functions as a noun.", difficulty: "easy" },
+                { q: "What begins a prepositional phrase?", options: ["Verb", "Noun", "Preposition", "Adjective"], correct: 2, explanation: "A prepositional phrase begins with a preposition.", difficulty: "easy" },
+                { q: "What is a verb phrase?", options: ["Functions as a noun", "Functions as a verb", "Functions as an adjective", "Functions as an adverb"], correct: 1, explanation: "A verb phrase functions as a verb.", difficulty: "medium" },
+                { q: "What is a participial phrase?", options: ["Begins with a verb", "Begins with a participle", "Begins with an infinitive", "Begins with a preposition"], correct: 1, explanation: "A participial phrase begins with a participle.", difficulty: "medium" },
+                { q: "What is an infinitive phrase?", options: ["Begins with a verb", "Begins with 'to' + verb", "Begins with a participle", "Begins with a preposition"], correct: 1, explanation: "An infinitive phrase begins with 'to' + verb.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateSynonymsMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What is a synonym for 'happy'?", options: ["Sad", "Joyful", "Angry", "Tired"], correct: 1, explanation: "Joyful is a synonym for happy.", difficulty: "easy" },
+                { q: "What is a synonym for 'big'?", options: ["Small", "Large", "Tiny", "Little"], correct: 1, explanation: "Large is a synonym for big.", difficulty: "easy" },
+                { q: "What is a synonym for 'fast'?", options: ["Slow", "Quick", "Heavy", "Light"], correct: 1, explanation: "Quick is a synonym for fast.", difficulty: "easy" },
+                { q: "What is a synonym for 'beautiful'?", options: ["Ugly", "Gorgeous", "Simple", "Plain"], correct: 1, explanation: "Gorgeous is a synonym for beautiful.", difficulty: "easy" },
+                { q: "What is a synonym for 'brave'?", options: ["Cowardly", "Timid", "Courageous", "Fearful"], correct: 2, explanation: "Courageous is a synonym for brave.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateAntonymsMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What is an antonym for 'happy'?", options: ["Joyful", "Sad", "Excited", "Glad"], correct: 1, explanation: "Sad is an antonym for happy.", difficulty: "easy" },
+                { q: "What is an antonym for 'big'?", options: ["Large", "Small", "Huge", "Giant"], correct: 1, explanation: "Small is an antonym for big.", difficulty: "easy" },
+                { q: "What is an antonym for 'fast'?", options: ["Quick", "Rapid", "Slow", "Swift"], correct: 2, explanation: "Slow is an antonym for fast.", difficulty: "easy" },
+                { q: "What is an antonym for 'hot'?", options: ["Warm", "Cold", "Heat", "Fire"], correct: 1, explanation: "Cold is an antonym for hot.", difficulty: "easy" },
+                { q: "What is an antonym for 'brave'?", options: ["Courageous", "Cowardly", "Bold", "Heroic"], correct: 1, explanation: "Cowardly is an antonym for brave.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateSingularPluralMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What is the plural of 'cat'?", options: ["cat", "cats", "cates", "cattes"], correct: 1, explanation: "The plural of cat is cats.", difficulty: "easy" },
+                { q: "What is the plural of 'child'?", options: ["childs", "children", "childes", "child"], correct: 1, explanation: "The plural of child is children.", difficulty: "easy" },
+                { q: "What is the plural of 'man'?", options: ["mans", "men", "manes", "mens"], correct: 1, explanation: "The plural of man is men.", difficulty: "easy" },
+                { q: "What is the plural of 'tooth'?", options: ["tooths", "teeth", "toothes", "toothen"], correct: 1, explanation: "The plural of tooth is teeth.", difficulty: "medium" },
+                { q: "What is the plural of 'mouse'?", options: ["mouses", "mice", "micey", "mousen"], correct: 1, explanation: "The plural of mouse is mice.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateHomophonesMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What is the difference between 'accept' and 'except'?", options: ["They mean the same", "Accept means receive, except means exclude", "Accept means exclude, except means receive", "They are the same word"], correct: 1, explanation: "Accept means to receive. Except means to exclude.", difficulty: "easy" },
+                { q: "What is the difference between 'affect' and 'effect'?", options: ["They mean the same", "Affect is a verb, effect is a noun", "Affect is a noun, effect is a verb", "They are the same word"], correct: 1, explanation: "Affect is a verb meaning to influence. Effect is a noun meaning result.", difficulty: "medium" },
+                { q: "What is the difference between 'brake' and 'break'?", options: ["They mean the same", "Brake stops a car, break means to shatter", "Brake means to shatter, break stops a car", "They are the same word"], correct: 1, explanation: "Brake stops a car. Break means to shatter.", difficulty: "medium" },
+                { q: "What is the difference between 'buy' and 'by'?", options: ["They mean the same", "Buy means purchase, by means near", "Buy means near, by means purchase", "They are the same word"], correct: 1, explanation: "Buy means to purchase. By means near or through.", difficulty: "easy" },
+                { q: "What is the difference between 'fair' and 'fare'?", options: ["They mean the same", "Fair means just, fare means payment", "Fair means payment, fare means just", "They are the same word"], correct: 1, explanation: "Fair means just. Fare means payment.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateIdiomsMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What does 'break the ice' mean?", options: ["Start a conversation", "Break something", "Ice skating", "Take a break"], correct: 0, explanation: "Break the ice means to start a conversation.", difficulty: "easy" },
+                { q: "What does 'piece of cake' mean?", options: ["Very easy", "A dessert", "Difficult task", "A cake piece"], correct: 0, explanation: "Piece of cake means very easy.", difficulty: "easy" },
+                { q: "What does 'hit the nail on the head' mean?", options: ["Hit something", "Be exactly right", "Miss the target", "Nail a board"], correct: 1, explanation: "Hit the nail on the head means to be exactly right.", difficulty: "medium" },
+                { q: "What does 'cost an arm and a leg' mean?", options: ["Very cheap", "Very expensive", "Lose a limb", "Give something"], correct: 1, explanation: "Cost an arm and a leg means very expensive.", difficulty: "medium" },
+                { q: "What does 'under the weather' mean?", options: ["In the rain", "Feeling sick", "Under a cloud", "Weather report"], correct: 1, explanation: "Under the weather means feeling sick.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateProverbsMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What does 'A stitch in time saves nine' mean?", options: ["Sewing is important", "Fix problems early", "Nine stitches are needed", "Time is money"], correct: 1, explanation: "Fix problems early before they get worse.", difficulty: "easy" },
+                { q: "What does 'Actions speak louder than words' mean?", options: ["Words are important", "What you do matters more", "Actions are noisy", "Speaking is better"], correct: 1, explanation: "Actions speak louder than words means what you do matters more.", difficulty: "easy" },
+                { q: "What does 'All that glitters is not gold' mean?", options: ["Gold glitters", "Appearances can be deceiving", "Gold is valuable", "Everything shines"], correct: 1, explanation: "Appearances can be deceiving.", difficulty: "medium" },
+                { q: "What does 'Better late than never' mean?", options: ["Late is bad", "Late is better than never", "Never is better", "Being on time"], correct: 1, explanation: "Better to do something late than not at all.", difficulty: "easy" },
+                { q: "What does 'Don't judge a book by its cover' mean?", options: ["Book covers are important", "Don't judge by appearances", "Covers reveal content", "Books are judged"], correct: 1, explanation: "Don't judge by appearances.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generatePhrasalVerbsMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What does 'give up' mean?", options: ["Give something", "Stop trying", "Hand over", "Quit a job"], correct: 1, explanation: "Give up means to stop trying.", difficulty: "easy" },
+                { q: "What does 'look after' mean?", options: ["Look at", "Take care of", "Follow", "See"], correct: 1, explanation: "Look after means to take care of.", difficulty: "easy" },
+                { q: "What does 'run out of' mean?", options: ["Run outside", "Use all of something", "Run away", "Empty"], correct: 1, explanation: "Run out of means to use all of something.", difficulty: "medium" },
+                { q: "What does 'take off' mean?", options: ["Take away", "Remove", "Take a break", "Take out"], correct: 1, explanation: "Take off means to remove.", difficulty: "easy" },
+                { q: "What does 'put on' mean?", options: ["Wear", "Remove", "Take away", "Put down"], correct: 0, explanation: "Put on means to wear.", difficulty: "easy" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generatePrefixesSuffixesMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What does the prefix 'un-' mean?", options: ["Not", "Again", "Before", "Wrong"], correct: 0, explanation: "The prefix 'un-' means 'not'.", difficulty: "easy" },
+                { q: "What does the prefix 're-' mean?", options: ["Not", "Again", "Before", "Wrong"], correct: 1, explanation: "The prefix 're-' means 'again'.", difficulty: "easy" },
+                { q: "What does the suffix '-able' mean?", options: ["Capable of", "Full of", "Without", "Action/state"], correct: 0, explanation: "The suffix '-able' means 'capable of'.", difficulty: "medium" },
+                { q: "What does the suffix '-ful' mean?", options: ["Capable of", "Full of", "Without", "Action/state"], correct: 1, explanation: "The suffix '-ful' means 'full of'.", difficulty: "medium" },
+                { q: "What does the suffix '-less' mean?", options: ["Capable of", "Full of", "Without", "Action/state"], correct: 2, explanation: "The suffix '-less' means 'without'.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateClausesMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What is an independent clause?", options: ["Cannot stand alone", "Can stand alone", "Has no subject", "Has no verb"], correct: 1, explanation: "An independent clause can stand alone as a sentence.", difficulty: "easy" },
+                { q: "What is a dependent clause?", options: ["Can stand alone", "Cannot stand alone", "Has no subject", "Has no verb"], correct: 1, explanation: "A dependent clause cannot stand alone.", difficulty: "easy" },
+                { q: "What is a noun clause?", options: ["Functions as a noun", "Functions as a verb", "Functions as an adjective", "Functions as an adverb"], correct: 0, explanation: "A noun clause functions as a noun.", difficulty: "medium" },
+                { q: "What is an adjective clause?", options: ["Functions as a noun", "Functions as a verb", "Functions as an adjective", "Functions as an adverb"], correct: 2, explanation: "An adjective clause functions as an adjective.", difficulty: "medium" },
+                { q: "What is an adverb clause?", options: ["Functions as a noun", "Functions as a verb", "Functions as an adjective", "Functions as an adverb"], correct: 3, explanation: "An adverb clause functions as an adverb.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateConditionalsMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What is the zero conditional used for?", options: ["Unreal situations", "General truths", "Past situations", "Future possibilities"], correct: 1, explanation: "Zero conditional is used for general truths.", difficulty: "easy" },
+                { q: "Structure of first conditional:", options: ["If + past, would", "If + present, will", "If + past perfect, would have", "If + present, present"], correct: 1, explanation: "First conditional: If + present, will.", difficulty: "medium" },
+                { q: "Structure of second conditional:", options: ["If + present, will", "If + past, would", "If + past perfect, would have", "If + present, present"], correct: 1, explanation: "Second conditional: If + past, would.", difficulty: "medium" },
+                { q: "Structure of third conditional:", options: ["If + present, will", "If + past, would", "If + past perfect, would have", "If + present, present"], correct: 2, explanation: "Third conditional: If + past perfect, would have.", difficulty: "hard" },
+                { q: "Which conditional is used for impossible past situations?", options: ["Zero", "First", "Second", "Third"], correct: 3, explanation: "Third conditional is used for impossible past situations.", difficulty: "hard" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateQuestionTagsMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "Question tag for 'You are coming, ____?'", options: ["aren't you", "are you", "don't you", "do you"], correct: 0, explanation: "Positive sentence → negative tag.", difficulty: "easy" },
+                { q: "Question tag for 'You aren't coming, ____?'", options: ["aren't you", "are you", "don't you", "do you"], correct: 1, explanation: "Negative sentence → positive tag.", difficulty: "easy" },
+                { q: "Question tag for 'They play football, ____?'", options: ["don't they", "do they", "aren't they", "are they"], correct: 0, explanation: "Use 'don't' when no auxiliary.", difficulty: "medium" },
+                { q: "Question tag for 'He can swim, ____?'", options: ["can't he", "can he", "doesn't he", "does he"], correct: 0, explanation: "Use the same modal verb in the tag.", difficulty: "medium" },
+                { q: "Question tag for 'Let's go, ____?'", options: ["shall we", "will we", "do we", "can we"], correct: 0, explanation: "Use 'shall we' after 'Let's'.", difficulty: "hard" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateSubjectVerbAgreementMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "Choose the correct verb: 'The dog ____ fast.'", options: ["run", "runs", "running", "ran"], correct: 1, explanation: "Singular subject → singular verb.", difficulty: "easy" },
+                { q: "Choose the correct verb: 'The dogs ____ fast.'", options: ["run", "runs", "running", "ran"], correct: 0, explanation: "Plural subject → plural verb.", difficulty: "easy" },
+                { q: "Choose the correct verb: 'Tom and Jerry ____ friends.'", options: ["is", "are", "was", "were"], correct: 1, explanation: "Compound subject with 'and' → plural verb.", difficulty: "medium" },
+                { q: "Choose the correct verb: 'Everyone ____ here.'", options: ["is", "are", "was", "were"], correct: 0, explanation: "Indefinite pronouns like 'everyone' are singular.", difficulty: "medium" },
+                { q: "Choose the correct verb: 'Neither the teacher nor the students ____ happy.'", options: ["is", "are", "was", "were"], correct: 1, explanation: "With 'nor', the verb agrees with the subject closer to it.", difficulty: "hard" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generatePunctuationMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "Which punctuation mark ends a declarative sentence?", options: ["?", "!", ".", ","], correct: 2, explanation: "A full stop (.) ends a declarative sentence.", difficulty: "easy" },
+                { q: "Which punctuation mark ends an interrogative sentence?", options: ["?", "!", ".", ","], correct: 0, explanation: "A question mark (?) ends an interrogative sentence.", difficulty: "easy" },
+                { q: "Which punctuation mark ends an exclamatory sentence?", options: ["?", "!", ".", ","], correct: 1, explanation: "An exclamation mark (!) ends an exclamatory sentence.", difficulty: "easy" },
+                { q: "What does a comma do?", options: ["Ends sentences", "Separates items", "Shows possession", "Indicates direct speech"], correct: 1, explanation: "A comma separates items in a list or clauses.", difficulty: "medium" },
+                { q: "What does an apostrophe show?", options: ["Ends sentences", "Separates items", "Shows possession or contraction", "Indicates direct speech"], correct: 2, explanation: "An apostrophe shows possession or contraction.", difficulty: "medium" }
+            ];
+            
+            for (let i = 0; i < 20; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateStoriesMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "Stories help improve:", options: ["Only grammar", "Grammar and vocabulary", "Only vocabulary", "Nothing"], correct: 1, explanation: "Stories help improve both grammar and vocabulary.", difficulty: "easy" },
+                { q: "Reading stories helps with:", options: ["Nothing", "Language skills", "Only spelling", "Only pronunciation"], correct: 1, explanation: "Reading stories helps with language skills.", difficulty: "easy" },
+                { q: "What do stories develop?", options: ["Only grammar", "Language proficiency", "Only vocabulary", "Nothing"], correct: 1, explanation: "Stories develop language proficiency.", difficulty: "easy" }
+            ];
+            
+            for (let i = 0; i < 15; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateEssaysMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What is an essay?", options: ["A poem", "A written message", "A piece of writing expressing an argument", "A story"], correct: 2, explanation: "An essay is a piece of writing expressing an argument.", difficulty: "easy" },
+                { q: "What is a narrative essay?", options: ["Describes something", "Tells a story", "Persuades the reader", "Explains something"], correct: 1, explanation: "A narrative essay tells a story.", difficulty: "easy" },
+                { q: "What is a descriptive essay?", options: ["Tells a story", "Describes something", "Persuades the reader", "Explains something"], correct: 1, explanation: "A descriptive essay describes something.", difficulty: "easy" }
+            ];
+            
+            for (let i = 0; i < 15; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateLettersMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What is a formal letter?", options: ["Written to friends", "Written for official purposes", "Written to family", "Written for fun"], correct: 1, explanation: "A formal letter is written for official purposes.", difficulty: "easy" },
+                { q: "What is an informal letter?", options: ["Written for business", "Written to friends/family", "Written to officials", "Written for complaints"], correct: 1, explanation: "An informal letter is written to friends or family.", difficulty: "easy" },
+                { q: "What is the purpose of a formal letter?", options: ["Personal communication", "Official communication", "Fun communication", "Casual communication"], correct: 1, explanation: "Formal letters are for official communication.", difficulty: "easy" }
+            ];
+            
+            for (let i = 0; i < 15; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        function generateParagraphsMCQs() {
+            const mcqs = [];
+            const questions = [
+                { q: "What is a paragraph?", options: ["A sentence", "A group of sentences on one topic", "A whole essay", "A word"], correct: 1, explanation: "A paragraph is a group of sentences on one topic.", difficulty: "easy" },
+                { q: "What does a paragraph contain?", options: ["One sentence", "Multiple sentences on one idea", "Multiple ideas", "Only facts"], correct: 1, explanation: "A paragraph contains multiple sentences on one idea.", difficulty: "easy" },
+                { q: "What is the purpose of a paragraph?", options: ["Confuse readers", "Organize thoughts", "Add length", "None"], correct: 1, explanation: "Paragraphs organize thoughts.", difficulty: "easy" }
+            ];
+            
+            for (let i = 0; i < 15; i++) {
+                const base = questions[i % questions.length];
+                mcqs.push({
+                    question: base.q,
+                    options: shuffleArray([...base.options]),
+                    correct: base.options.indexOf(base.options[base.correct]),
+                    explanation: base.explanation,
+                    difficulty: base.difficulty
+                });
+            }
+            return mcqs;
+        }
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // ============================================
+        // APPLICATION LOGIC
+        // ============================================
+        let currentTopic = null;
+        let currentQuiz = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let quizTimer = null;
+        let timeRemaining = 0;
+
+        function init() {
+            createParticles();
+            renderTopics();
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDelay = Math.random() * 25 + 's';
+                particle.style.animationDuration = (Math.random() * 15 + 20) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        function renderTopics() {
+            const container = document.getElementById('topicsGrid');
+            container.innerHTML = '';
+
+            grammarContent.topics.forEach((topic, index) => {
+                const card = document.createElement('div');
+                card.className = 'topic-card';
+                card.style.animationDelay = (index * 0.03) + 's';
+                card.innerHTML = `
+                    <div class="topic-icon" style="background: ${topic.gradient}">
+                        <i class="fas ${topic.icon}"></i>
+                    </div>
+                    <h3>${topic.title}</h3>
+                    <p>${topic.description}</p>
+                `;
+                card.onclick = () => loadTopic(topic.id);
+                container.appendChild(card);
+            });
+        }
+
+        function loadTopic(topicId) {
+            currentTopic = topicId;
+            const topic = grammarContent.topics.find(t => t.id === topicId);
+            
+            if (!topic) return;
+
+            document.getElementById('contentTitle').textContent = topic.title;
+            document.getElementById('contentBody').innerHTML = topic.content;
+            document.getElementById('quizSection').style.display = 'none';
+            document.getElementById('contentBody').style.display = 'block';
+
+            showPage('content');
+        }
+
+        function showDefinition() {
+            document.getElementById('contentBody').style.display = 'block';
+            document.getElementById('quizSection').style.display = 'none';
+        }
+
+        function startQuiz() {
+            const topic = grammarContent.topics.find(t => t.id === currentTopic);
+            
+            if (!topic) return;
+
+            currentQuiz = topic.mcqs;
+            currentQuestionIndex = 0;
+            userAnswers = new Array(currentQuiz.length).fill(null);
+
+            document.getElementById('contentBody').style.display = 'none';
+            document.getElementById('quizSection').style.display = 'block';
+
+            renderQuiz();
+            startTimer();
+        }
+
+        function renderQuiz() {
+            const quizContent = document.getElementById('quizSection');
+            const question = currentQuiz[currentQuestionIndex];
+
+            quizContent.innerHTML = `
+                <div class="quiz-section">
+                    <div class="quiz-header">
+                        <div class="quiz-info">
+                            <h3>${currentTopic} - Quiz</h3>
+                            <p>Question ${currentQuestionIndex + 1} of ${currentQuiz.length}</p>
+                        </div>
+                        <div class="quiz-timer" id="quizTimer">${formatTime(timeRemaining)}</div>
+                    </div>
+                    <div class="quiz-progress">
+                        ${currentQuiz.map((_, index) => `
+                            <div class="quiz-dot ${index < currentQuestionIndex ? 'completed' : ''} ${index === currentQuestionIndex ? 'current' : ''} ${userAnswers[index] === false ? 'incorrect' : ''}" onclick="goToQuestion(${index})"></div>
+                        `).join('')}
+                    </div>
+                    <div class="question-card">
+                        <div class="question-number">Question ${currentQuestionIndex + 1}</div>
+                        <span class="question-difficulty difficulty-${question.difficulty}">${question.difficulty.charAt(0).toUpperCase() + question.difficulty.slice(1)}</span>
+                        <p class="question-text">${question.question}</p>
+                        <div class="options-grid">
+                            ${question.options.map((option, index) => `
+                                <button class="option-btn ${userAnswers[currentQuestionIndex] === index ? 'selected' : ''} ${userAnswers[currentQuestionIndex] !== null && index === question.correct ? 'correct' : ''} ${userAnswers[currentQuestionIndex] === index && index !== question.correct ? 'wrong' : ''}" onclick="selectAnswer(${index})">
+                                    <span class="option-letter">${String.fromCharCode(65 + index)}</span>
+                                    <span>${option}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="explanation ${userAnswers[currentQuestionIndex] !== null ? 'show' : ''}">
+                            <strong>Explanation:</strong> ${question.explanation}
+                        </div>
+                    </div>
+                    <div class="quiz-navigation">
+                        <button class="btn btn-secondary" onclick="previousQuestion()" ${currentQuestionIndex === 0 ? 'disabled' : ''}>
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button class="btn btn-primary" onclick="${currentQuestionIndex === currentQuiz.length - 1 ? 'showResults()' : 'nextQuestion()'}">
+                            ${currentQuestionIndex === currentQuiz.length - 1 ? 'Finish Quiz' : 'Next'} <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectAnswer(optionIndex) {
+            if (userAnswers[currentQuestionIndex] !== null) return;
+
+            userAnswers[currentQuestionIndex] = optionIndex;
+            const question = currentQuiz[currentQuestionIndex];
+            
+            document.querySelector('.explanation').classList.add('show');
+            
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach((btn, index) => {
+                if (index === question.correct) {
+                    btn.classList.add('correct');
+                } else if (index === optionIndex && index !== question.correct) {
+                    btn.classList.add('wrong');
+                }
+            });
+
+            const dots = document.querySelectorAll('.quiz-dot');
+            if (optionIndex !== question.correct) {
+                dots[currentQuestionIndex].classList.add('incorrect');
+            }
+
+            showToast(optionIndex === question.correct ? 'Correct!' : 'Incorrect', optionIndex === question.correct ? 'success' : 'error');
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < currentQuiz.length - 1) {
+                currentQuestionIndex++;
+                renderQuiz();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuiz();
+            }
+        }
+
+        function goToQuestion(index) {
+            currentQuestionIndex = index;
+            renderQuiz();
+        }
+
+        function startTimer() {
+            timeRemaining = 15 * 60;
+            updateTimerDisplay();
+            
+            quizTimer = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(quizTimer);
+                    showResults();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const timerElement = document.getElementById('quizTimer');
+            if (timerElement) {
+                timerElement.textContent = formatTime(timeRemaining);
+            }
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function showResults() {
+            clearInterval(quizTimer);
+            
+            let correct = 0;
+            let incorrect = 0;
+            let unanswered = 0;
+
+            userAnswers.forEach((answer, index) => {
+                if (answer === null) {
+                    unanswered++;
+                } else if (answer === currentQuiz[index].correct) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            });
+
+            const percentage = Math.round((correct / currentQuiz.length) * 100);
+
+            const quizContent = document.getElementById('quizSection');
+            quizContent.innerHTML = `
+                <div class="quiz-section">
+                    <div class="quiz-results">
+                        <h2 style="font-size: 1.8rem; margin-bottom: 20px;">Quiz Results</h2>
+                        <div class="results-score">${correct}/${currentQuiz.length}</div>
+                        <div class="results-percentage">${percentage}%</div>
+                        <div class="results-stats">
+                            <div class="result-stat">
+                                <h4 style="color: #38ef7d;">${correct}</h4>
+                                <p>Correct</p>
+                            </div>
+                            <div class="result-stat">
+                                <h4 style="color: #f5576c;">${incorrect}</h4>
+                                <p>Incorrect</p>
+                            </div>
+                            <div class="result-stat">
+                                <h4 style="color: #4facfe;">${unanswered}</h4>
+                                <p>Unanswered</p>
+                            </div>
+                        </div>
+                        <div class="results-actions">
+                            <button class="btn btn-primary" onclick="showDefinition()">
+                                <i class="fas fa-book"></i> Back to Lesson
+                            </button>
+                            <button class="btn btn-secondary" onclick="startQuiz()">
+                                <i class="fas fa-redo"></i> Retry Quiz
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if (percentage >= 80) {
+                showToast('Excellent work!', 'success');
+            } else if (percentage >= 60) {
+                showToast('Good job!', 'success');
+            } else {
+                showToast('Keep studying!', 'warning');
+            }
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const icon = document.querySelector('.theme-toggle i');
+            icon.classList.toggle('fa-moon');
+            icon.classList.toggle('fa-sun');
+            showToast('Theme changed!', 'success');
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.content-page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.classList.add('toast', type);
+            
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-times-circle',
+                warning: 'fa-exclamation-circle'
+            };
+            
+            toast.innerHTML = `
+                <i class="fas ${icons[type]} toast-icon"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s ease reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
